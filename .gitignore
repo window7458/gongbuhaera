@@ -1,0 +1,8 @@
+# 비밀 키 (절대 커밋 금지)
+serviceAccountKey.json
+*firebase-adminsdk*.json
+.env*
+# 빌드/캐시
+node_modules/
+.firebase/
+*.log

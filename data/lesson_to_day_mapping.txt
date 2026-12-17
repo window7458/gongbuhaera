@@ -1,0 +1,5 @@
+day1 = lesson 1
+day2 = lesson 2
+day3 = lesson 3
+day4 = lesson 4
+day5 = special lesson

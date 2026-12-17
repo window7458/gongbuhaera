@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공통영어1 2차 어휘 — 학습 & 모의고사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f3eee2;--paper:#fbf8f0;--ink:#2a2622;--ink-soft:#6b6357;--line:#d9d0bd;
+    --accent:#c2562f;--accent-soft:#e8c9b8;--green:#3f6b4e;--green-soft:#cfe0d2;--red:#b23b2e;
+    --blue:#3a5a78;--blue-soft:#cdddea;--shadow:0 12px 34px -18px rgba(60,45,30,.45);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Gowun Dodum',sans-serif;background:radial-gradient(circle at 18% 12%,rgba(194,86,47,.06),transparent 45%),radial-gradient(circle at 85% 90%,rgba(63,107,78,.07),transparent 50%),var(--bg);color:var(--ink);min-height:100%;-webkit-font-smoothing:antialiased;padding:22px 16px 60px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:680px}
+  header.top{text-align:center;margin-bottom:20px}
+  header.top .eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:bold}
+  header.top h1{font-family:'Gowun Batang',serif;font-weight:700;font-size:clamp(21px,5.2vw,28px);margin-top:6px;line-height:1.3}
+  header.top .sub{color:var(--ink-soft);font-size:13px;margin-top:6px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow)}
+  .seg-label{font-size:13px;font-weight:bold;color:var(--ink-soft);margin:18px 0 9px;letter-spacing:.04em}
+  .seg-label:first-child{margin-top:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:999px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:var(--ink);color:#fbf8f0;border-color:var(--ink)}
+  .chip .n{opacity:.55;font-size:11.5px;margin-left:4px}
+  .tlinkrow{display:flex;gap:10px;margin-top:10px}
+  .tlink{background:none;border:none;color:var(--accent);font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;padding:0}
+  .bigpick{display:grid;gap:12px;margin-top:6px}
+  .pick{display:flex;align-items:center;gap:15px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:18px;cursor:pointer;font-family:inherit;transition:.15s}
+  .pick:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .pick .ico{font-size:28px;width:38px;text-align:center}
+  .pick .pt{font-size:16.5px;font-weight:bold}
+  .pick .pd{font-size:12.5px;color:var(--ink-soft);margin-top:3px}
+  .modes{display:grid;gap:10px}
+  .mode{display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 15px;cursor:pointer;font-family:inherit;transition:.15s}
+  .mode:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .mode.sel{border-color:var(--accent);background:#fff7f1}
+  .mode .ico{font-size:23px;width:32px;text-align:center}
+  .mode .mt{font-size:15px;font-weight:bold}
+  .mode .md{font-size:12px;color:var(--ink-soft);margin-top:2px}
+  .timer-row{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font-family:inherit;border:none;cursor:pointer;border-radius:12px;padding:13px 22px;font-size:15px;font-weight:bold;transition:.15s}
+  .btn-primary{background:var(--accent);color:#fff;width:100%;margin-top:20px}
+  .btn-primary:hover{background:#a8461f}
+  .btn-primary:disabled{background:var(--line);color:#9a9080;cursor:not-allowed}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .backbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .backbtn{background:none;border:none;color:var(--ink-soft);font-family:inherit;font-size:13px;cursor:pointer}
+  .backbtn:hover{color:var(--accent)}
+  .hud{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;color:var(--ink-soft)}
+  .hud .right{display:flex;gap:13px;align-items:center}
+  .hud b{color:var(--ink)}
+  .badge{font-size:11px;color:#fff;background:var(--blue);border-radius:99px;padding:2px 10px}
+  .timebar-track{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .timebar{height:100%;background:var(--accent);width:100%;transition:width .25s linear}
+  .timebar.warn{background:var(--red)}
+  .word-box{text-align:center;padding:6px 0 2px}
+  .word-en{font-family:'Newsreader',serif;font-size:clamp(28px,7.5vw,46px);font-weight:600;line-height:1.12}
+  .word-pron{color:var(--ink-soft);font-size:15px;margin-top:7px}
+  .word-sec{display:inline-block;margin-top:7px;font-size:11px;color:var(--accent);background:#fff;border:1px solid var(--accent-soft);border-radius:99px;padding:2px 10px}
+  .sound{margin-top:12px;display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:13.5px;color:var(--ink)}
+  .sound:hover{border-color:var(--accent);color:var(--accent)}
+  .prompt{font-size:16px;line-height:1.6;margin-top:4px}
+  .prompt .blk{color:var(--accent);font-weight:bold;letter-spacing:1px}
+  .prompt-ko{color:var(--ink-soft);font-size:13.5px;margin-top:6px;line-height:1.5}
+  .hint{font-size:12.5px;color:var(--ink-soft);margin-top:8px}
+  .hint b{color:var(--ink)}
+  .choices{display:grid;gap:10px;margin-top:18px}
+  .choice{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:14px 17px;font-size:16px;cursor:pointer;font-family:inherit;text-align:left;color:var(--ink);transition:.12s;line-height:1.4}
+  .choice:hover:not(.locked){border-color:var(--accent)}
+  .choice.correct{background:var(--green-soft);border-color:var(--green);color:#244b30;font-weight:bold}
+  .choice.wrong{background:#f3d4cf;border-color:var(--red);color:#7a241b}
+  .choice.locked{cursor:default}
+  .write-in{width:100%;margin-top:16px;font-family:inherit;font-size:18px;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);text-align:center}
+  .write-in:focus{outline:none;border-color:var(--accent)}
+  .feedback{margin-top:14px;text-align:center;min-height:24px;font-size:15px}
+  .feedback .ok{color:var(--green);font-weight:bold}
+  .feedback .no{color:var(--red);font-weight:bold}
+  .feedback .ans{display:block;margin-top:5px;color:var(--ink);font-size:15px}
+  .feedback .ans b{color:var(--accent)}
+  .row-btns{display:flex;gap:10px;margin-top:16px}
+  .row-btns .btn{flex:1}
+  /* arrange */
+  .build{min-height:54px;border:1.5px dashed var(--line);border-radius:12px;padding:11px;margin-top:14px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:#fff}
+  .build:empty::before{content:'아래 단어를 순서대로 눌러 문장을 완성하세요';color:#b3a994;font-size:13px}
+  .tok{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-size:14.5px;cursor:pointer;font-family:'Newsreader',serif;transition:.1s}
+  .tok:hover{border-color:var(--accent)}
+  .bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .bank .tok.used{opacity:.28;pointer-events:none}
+  .built-tok{border-color:var(--blue-soft);background:#f3f8fc}
+  /* flashcard */
+  .flash{perspective:1200px;margin-top:4px}
+  .flash-inner{position:relative;min-height:220px;cursor:pointer;transition:transform .5s;transform-style:preserve-3d}
+  .flash-inner.flip{transform:rotateY(180deg)}
+  .flash-face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px}
+  .flash-back{transform:rotateY(180deg);background:#fffdf6}
+  .flash-ko{font-family:'Gowun Batang',serif;font-size:clamp(24px,6.5vw,36px);font-weight:700;text-align:center;line-height:1.35}
+  .flash-hint{position:absolute;bottom:13px;font-size:12px;color:var(--ink-soft)}
+  .flash-nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px}
+  .nav-btn{flex:0 0 auto;width:52px;height:44px;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .know-btns{display:flex;gap:8px;flex:1;justify-content:center}
+  .know-btns .btn{flex:1;padding:11px 0;font-size:13.5px}
+  .star{position:absolute;top:13px;right:15px;font-size:19px;opacity:.3}
+  .star.on{opacity:1}
+  /* result */
+  .score-big{text-align:center;margin:8px 0 4px}
+  .score-big .pct{font-family:'Newsreader',serif;font-size:60px;font-weight:600;line-height:1}
+  .score-big .pct.green{color:var(--green)}.score-big .pct.red{color:var(--accent)}
+  .score-sub{text-align:center;color:var(--ink-soft);font-size:14px;margin-bottom:20px}
+  .reslist{border-top:1px solid var(--line);max-height:320px;overflow:auto}
+  .resitem{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+  .resitem .en{font-family:'Newsreader',serif;font-size:15.5px;font-weight:500}
+  .resitem .ko{font-size:13px;color:var(--ink);text-align:right;max-width:55%}
+  .resitem .mini{background:none;border:none;cursor:pointer;font-size:16px;opacity:.6}
+  .res-actions{display:flex;gap:10px;margin-top:20px}
+  .res-actions .btn{flex:1}
+  .hidden{display:none!important}
+  .foot{text-align:center;font-size:11.5px;color:var(--ink-soft);margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">공통영어1 · 음·무과 · 2차 어휘</div>
+    <h1 id="hTitle">어휘 학습 & 모의고사</h1>
+    <div class="sub" id="hSub">2026 인천예술고 1학년 1학기 · 전 범위 (<span id="totalWords">0</span>단어)</div>
+  </header>
+
+  <!-- HOME -->
+  <section id="screen-home" class="card">
+    <div class="seg-label">무엇을 할까?</div>
+    <div class="bigpick">
+      <button class="pick" id="goVocab"><span class="ico">📚</span><span><div class="pt">단어 학습</div><div class="pd">암기 · 4지선다 · 서술형 (보기는 같은 품사로 헷갈리게!)</div></span></button>
+      <button class="pick" id="goExam"><span class="ico">📝</span><span><div class="pt">모의고사 (25문항)</div><div class="pd">①어휘선택 ②어휘변형 ③뜻매칭 ④문장배열 — 칠 때마다 새 문제</div></span></button>
+      <button class="pick" id="goWrite"><span class="ico">✍️</span><span><div class="pt">영작 집중 (문장 배열)</div><div class="pd">예문 한가득 — 단어를 눌러 문장 완성, 틀린 건 반복</div></span></button>
+    </div>
+    <div class="foot">발음은 브라우저 음성 기능 사용. 소리가 안 나면 음량/무음 모드를 확인해줘.</div>
+  </section>
+
+  <!-- VOCAB START -->
+  <section id="screen-vstart" class="card hidden">
+    <div class="backbar"><button class="backbtn" data-home>‹ 처음으로</button><span></span></div>
+    <div class="seg-label">① 범위 (여러 개 선택)</div>
+    <div class="chips" id="sectionChips"></div>
+    <div class="tlinkrow"><button class="tlink" id="selAll">전체 선택</button><button class="tlink" id="selNone">전체 해제</button></div>
+    <div class="seg-label">② 방식</div>
+    <div class="modes">
+      <button class="mode" data-mode="flash"><span class="ico">🃏</span><span><span class="mt">단어 암기 (플래시카드)</span><span class="md">앞 영어·발음 / 뒤 뜻 · 발음 듣기</span></span></button>
+      <button class="mode" data-mode="mc"><span class="ico">📝</span><span><span class="mt">4지선다</span><span class="md">영어 → 뜻 고르기 (보기 = 같은 품사)</span></span></button>
+      <button class="mode" data-mode="write"><span class="ico">✍️</span><span><span class="mt">서술형</span><span class="md">영어 → 뜻 직접 쓰기</span></span></button>
+    </div>
+    <div id="timerSection">
+      <div class="seg-label">③ 문제당 제한 시간</div>
+      <div class="timer-row" id="timerChips">
+        <button class="chip" data-t="0">무제한</button><button class="chip" data-t="7">7초</button>
+        <button class="chip on" data-t="10">10초</button><button class="chip" data-t="15">15초</button><button class="chip" data-t="20">20초</button>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="vStartBtn" disabled>방식을 골라줘</button>
+  </section>
+
+  <!-- GENERIC QUIZ (vocab mc/write + exam) -->
+  <section id="screen-quiz" class="card hidden">
+    <div class="backbar"><button class="backbtn" data-home>‹ 처음으로</button><span class="badge" id="qTypeBadge"></span></div>
+    <div class="hud">
+      <span id="qProgress">남은 0</span>
+      <span class="right"><span>✓ <b id="okCount">0</b></span><span>✗ <b id="noCount">0</b></span><span id="timeText" style="min-width:38px;text-align:right"></span></span>
+    </div>
+    <div class="timebar-track" id="timebarTrack"><div class="timebar" id="timebar"></div></div>
+
+    <!-- word display (vocab/type3) -->
+    <div class="word-box" id="wordBox">
+      <div class="word-en" id="qWordEn"></div>
+      <div class="word-pron" id="qWordPron"></div>
+      <div><span class="word-sec" id="qWordSec"></span></div>
+      <button class="sound" id="qSound">🔊 발음 듣기</button>
+    </div>
+    <!-- sentence prompt (type1/2/4) -->
+    <div id="promptBox" class="hidden">
+      <div class="prompt" id="qPrompt"></div>
+      <div class="prompt-ko" id="qPromptKo"></div>
+      <div class="hint" id="qHint"></div>
+    </div>
+
+    <div class="choices hidden" id="mcChoices"></div>
+
+    <div id="writeArea" class="hidden">
+      <input type="text" class="write-in" id="writeInput" placeholder="입력 후 Enter" autocomplete="off" autocapitalize="off">
+      <div class="feedback" id="writeFeedback"></div>
+      <div class="row-btns" id="writeBtns"></div>
+    </div>
+
+    <div id="arrangeArea" class="hidden">
+      <div class="build" id="buildZone"></div>
+      <div class="bank" id="tokBank"></div>
+      <div class="feedback" id="arrFeedback"></div>
+      <div class="row-btns" id="arrBtns"></div>
+    </div>
+
+    <button class="btn btn-ghost" id="quitBtn" style="width:100%;margin-top:18px">그만하고 결과 보기</button>
+  </section>
+
+  <!-- FLASHCARD -->
+  <section id="screen-flash" class="card hidden">
+    <div class="backbar"><button class="backbtn" data-home>‹ 처음으로</button><span></span></div>
+    <div class="hud"><span><b id="flashIdx">1</b> / <span id="flashTotal">0</span></span><span class="right"><span>외운 <b id="flashKnown">0</b></span></span></div>
+    <div class="timebar-track"><div class="timebar" id="flashProgress" style="background:var(--green)"></div></div>
+    <div class="flash"><div class="flash-inner" id="flashInner">
+      <div class="flash-face flash-front">
+        <span class="star" id="flashStar">★</span>
+        <div class="word-en" id="fWordEn"></div><div class="word-pron" id="fWordPron"></div>
+        <button class="sound" id="fSound">🔊 발음 듣기</button>
+        <span class="flash-hint">카드를 누르면 뜻</span>
+      </div>
+      <div class="flash-face flash-back"><div class="flash-ko" id="fWordKo"></div><span class="flash-hint">카드를 누르면 단어</span></div>
+    </div></div>
+    <div class="flash-nav">
+      <button class="btn btn-ghost nav-btn" id="prevCard">‹</button>
+      <div class="know-btns"><button class="btn btn-ghost" id="markUnknown">🔁 더 볼래</button><button class="btn btn-ghost" id="markKnown" style="color:var(--green);border-color:var(--green-soft)">✓ 외웠어</button></div>
+      <button class="btn btn-ghost nav-btn" id="nextCard">›</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" class="card hidden">
+    <div class="backbar"><button class="backbtn" data-home>‹ 처음으로</button><span></span></div>
+    <div class="score-big"><div class="pct" id="resPct">0%</div></div>
+    <div class="score-sub" id="resSub"></div>
+    <div class="reslist" id="resList"></div>
+    <div class="res-actions"><button class="btn btn-ghost" id="retryWrong">✗ 틀린 것만 다시</button><button class="btn btn-primary" id="againBtn" style="margin-top:0">다시 하기</button></div>
+  </section>
+
+  <div class="foot" id="botFoot"></div>
+</div>
+
+<script>
+/* ============ VOCAB DATA (240, with pos p: v/n/a/d/p) ============ */
+const RAW=[
+{en:"depend on",ko:"~에 의존하다",pr:"디펜드 온",sec:"학습지 4",p:"v"},
+{en:"absolute",ko:"절대적인",pr:"앱설루트",sec:"학습지 4",p:"a"},
+{en:"wealth",ko:"부, 재산",pr:"웰쓰",sec:"학습지 4",p:"n"},
+{en:"rather",ko:"오히려, 다소",pr:"래더",sec:"학습지 4",p:"d"},
+{en:"relative",ko:"상대적인",pr:"렐러티브",sec:"학습지 4",p:"a"},
+{en:"experiment",ko:"실험",pr:"익스페리먼트",sec:"학습지 4",p:"n"},
+{en:"initially",ko:"처음에는",pr:"이니셜리",sec:"학습지 4",p:"d"},
+{en:"perfectly",ko:"완벽하게, 완전히",pr:"퍼펙틀리",sec:"학습지 4",p:"d"},
+{en:"content",ko:"만족하는, 만족",pr:"컨텐트",sec:"학습지 4",p:"a"},
+{en:"reward",ko:"상, 보상",pr:"리워드",sec:"학습지 4",p:"n"},
+{en:"cucumber",ko:"오이",pr:"큐컴버",sec:"학습지 4",p:"n"},
+{en:"successfully",ko:"성공적으로",pr:"석세스풀리",sec:"학습지 4",p:"d"},
+{en:"perform",ko:"수행하다",pr:"퍼폼",sec:"학습지 4",p:"v"},
+{en:"task",ko:"일, 업무",pr:"태스크",sec:"학습지 4",p:"n"},
+{en:"tasty",ko:"맛있는",pr:"테이스티",sec:"학습지 4",p:"a"},
+{en:"plain",ko:"평범한, 꾸밈없는",pr:"플레인",sec:"학습지 4",p:"a"},
+{en:"enrage",ko:"분노하게 하다",pr:"인레이지",sec:"학습지 4",p:"v"},
+{en:"angrily",ko:"화가 나서",pr:"앵그릴리",sec:"학습지 4",p:"d"},
+{en:"previously",ko:"전에는",pr:"프리비어슬리",sec:"학습지 4",p:"d"},
+{en:"satisfactory",ko:"만족시키는",pr:"새티스팩토리",sec:"학습지 4",p:"a"},
+{en:"handler",ko:"조련사",pr:"핸들러",sec:"학습지 4",p:"n"},
+{en:"economy",ko:"경제, 형편",pr:"이코노미",sec:"학습지 4",p:"n"},
+{en:"grow",ko:"성장하다",pr:"그로우",sec:"학습지 4",p:"v"},
+{en:"since",ko:"왜냐하면",pr:"신스",sec:"학습지 4",p:"p"},
+{en:"resulting",ko:"그 결과로 오는",pr:"리절팅",sec:"학습지 4",p:"a"},
+{en:"inequality",ko:"불평등",pr:"이니퀄리티",sec:"학습지 4",p:"n"},
+{en:"bring",ko:"가지고 오다",pr:"브링",sec:"학습지 4",p:"v"},
+{en:"discontent",ko:"불만족",pr:"디스컨텐트",sec:"학습지 4",p:"n"},
+{en:"employee",ko:"고용인, 직원",pr:"임플로이",sec:"학습지 4",p:"n"},
+{en:"salary",ko:"급여",pr:"샐러리",sec:"학습지 4",p:"n"},
+{en:"peer",ko:"동료, 또래",pr:"피어",sec:"학습지 4",p:"n"},
+{en:"discover",ko:"발견하다",pr:"디스커버",sec:"학습지 4",p:"v"},
+{en:"pay",ko:"(돈) 지불하다",pr:"페이",sec:"학습지 4",p:"v"},
+{en:"below",ko:"~의 아래",pr:"빌로우",sec:"학습지 4",p:"p"},
+{en:"average",ko:"평균",pr:"애버리지",sec:"학습지 4",p:"n"},
+{en:"less",ko:"덜, 더 적은",pr:"레스",sec:"학습지 4",p:"d"},
+{en:"likely to",ko:"~할 가능성이 있다",pr:"라이클리 투",sec:"학습지 4",p:"p"},
+{en:"seek",ko:"찾다, 추구하다",pr:"시크",sec:"학습지 4",p:"v"},
+{en:"although",ko:"비록 ~지만",pr:"올도우",sec:"학습지 5",p:"p"},
+{en:"intensity",ko:"강도, 강렬함",pr:"인텐시티",sec:"학습지 5",p:"n"},
+{en:"vary",ko:"다르다, 다양하다",pr:"베리",sec:"학습지 5",p:"v"},
+{en:"equally",ko:"똑같이",pr:"이퀄리",sec:"학습지 5",p:"d"},
+{en:"impelling",ko:"뿌리칠 수 없는",pr:"임펠링",sec:"학습지 5",p:"a"},
+{en:"impulse",ko:"충동",pr:"임펄스",sec:"학습지 5",p:"n"},
+{en:"though",ko:"그러나, ~이지만",pr:"도우",sec:"학습지 5",p:"p"},
+{en:"company",ko:"동반, 함께 함",pr:"컴퍼니",sec:"학습지 5",p:"n"},
+{en:"extended",ko:"연장된, 긴",pr:"익스텐디드",sec:"학습지 5",p:"a"},
+{en:"period",ko:"기간",pr:"피리어드",sec:"학습지 5",p:"n"},
+{en:"share",ko:"공유하다, 함께하다",pr:"셰어",sec:"학습지 5",p:"v"},
+{en:"exchange",ko:"교환하다",pr:"익스체인지",sec:"학습지 5",p:"v"},
+{en:"conversational",ko:"대화의",pr:"컨버세이셔널",sec:"학습지 5",p:"a"},
+{en:"non-verbal",ko:"비언어적인",pr:"논버벌",sec:"학습지 5",p:"a"},
+{en:"form",ko:"형태",pr:"폼",sec:"학습지 5",p:"n"},
+{en:"facial",ko:"얼굴의",pr:"페이셜",sec:"학습지 5",p:"a"},
+{en:"expression",ko:"표현",pr:"익스프레션",sec:"학습지 5",p:"n"},
+{en:"contact",ko:"접촉",pr:"컨택트",sec:"학습지 5",p:"n"},
+{en:"provide",ko:"제공하다",pr:"프로바이드",sec:"학습지 5",p:"v"},
+{en:"support",ko:"지지, 후원",pr:"서포트",sec:"학습지 5",p:"n"},
+{en:"approval",ko:"인정, 승인",pr:"어프루벌",sec:"학습지 5",p:"n"},
+{en:"bodily",ko:"신체의",pr:"바디리",sec:"학습지 5",p:"a"},
+{en:"reassurance",ko:"안심, 안도",pr:"리어슈어런스",sec:"학습지 5",p:"n"},
+{en:"a myriad of",ko:"무수히 많은",pr:"어 미리어드 오브",sec:"학습지 5",p:"p"},
+{en:"practical",ko:"실질적인",pr:"프랙티컬",sec:"학습지 5",p:"a"},
+{en:"need",ko:"요구(사항)",pr:"니드",sec:"학습지 5",p:"n"},
+{en:"in a sense",ko:"어떤 의미에서",pr:"인 어 센스",sec:"학습지 5",p:"p"},
+{en:"basic",ko:"기본적인",pr:"베이식",sec:"학습지 5",p:"a"},
+{en:"confirm",ko:"확인하다",pr:"컨펌",sec:"학습지 5",p:"v"},
+{en:"exist",ko:"존재하다",pr:"이그지스트",sec:"학습지 5",p:"v"},
+{en:"identity",ko:"정체성",pr:"아이덴티티",sec:"학습지 5",p:"n"},
+{en:"unique",ko:"고유한",pr:"유니크",sec:"학습지 5",p:"a"},
+{en:"separate from",ko:"~와 구별되는",pr:"세퍼레이트 프롬",sec:"학습지 5",p:"p"},
+{en:"thus",ko:"따라서, 그래서",pr:"더스",sec:"학습지 5",p:"d"},
+{en:"generally",ko:"일반적으로",pr:"제너럴리",sec:"학습지 5",p:"d"},
+{en:"companionship",ko:"교제, 교우관계",pr:"컴패니언십",sec:"학습지 5",p:"n"},
+{en:"mobile",ko:"이동성이 있는",pr:"모바일",sec:"학습지 8",p:"a"},
+{en:"communication",ko:"통신, 의사소통",pr:"커뮤니케이션",sec:"학습지 8",p:"n"},
+{en:"interact",ko:"상호작용하다",pr:"인터랙트",sec:"학습지 8",p:"v"},
+{en:"spend",ko:"(돈,시간) 쓰다",pr:"스펜드",sec:"학습지 8",p:"v"},
+{en:"device",ko:"장치, 기기",pr:"디바이스",sec:"학습지 8",p:"n"},
+{en:"emoticon",ko:"이모티콘",pr:"이모티콘",sec:"학습지 8",p:"n"},
+{en:"follow",ko:"뒤따라오다",pr:"팔로우",sec:"학습지 8",p:"v"},
+{en:"similar",ko:"유사한, 비슷한",pr:"시밀러",sec:"학습지 8",p:"a"},
+{en:"technology",ko:"기술",pr:"테크놀로지",sec:"학습지 8",p:"n"},
+{en:"penetrate",ko:"침투하다, 꿰뚫다",pr:"페니트레이트",sec:"학습지 8",p:"v"},
+{en:"enormous",ko:"엄청난, 거대한",pr:"이노머스",sec:"학습지 8",p:"a"},
+{en:"rate",ko:"속도, 비율",pr:"레이트",sec:"학습지 8",p:"n"},
+{en:"non-voice",ko:"비(非)음성",pr:"논보이스",sec:"학습지 8",p:"n"},
+{en:"norm",ko:"규범, 기준",pr:"놈",sec:"학습지 8",p:"n"},
+{en:"rather than",ko:"~라기보다는",pr:"래더 댄",sec:"학습지 8",p:"p"},
+{en:"the number of",ko:"~의 (갯)수",pr:"더 넘버 오브",sec:"학습지 8",p:"p"},
+{en:"subscription",ko:"구독, 가입",pr:"섭스크립션",sec:"학습지 8",p:"n"},
+{en:"equal",ko:"~과 같다",pr:"이퀄",sec:"학습지 8",p:"v"},
+{en:"estimate",ko:"추정하다",pr:"에스티메이트",sec:"학습지 8",p:"v"},
+{en:"individual",ko:"개인, 사람",pr:"인디비주얼",sec:"학습지 8",p:"n"},
+{en:"make up",ko:"구성하다, 이루다",pr:"메이크 업",sec:"학습지 8",p:"v"},
+{en:"population",ko:"인구",pr:"파퓰레이션",sec:"학습지 8",p:"n"},
+{en:"user",ko:"사용자",pr:"유저",sec:"학습지 8",p:"n"},
+{en:"post",ko:"게시하다",pr:"포스트",sec:"학습지 8",p:"v"},
+{en:"pin",ko:"고정하다",pr:"핀",sec:"학습지 8",p:"v"},
+{en:"tweet",ko:"트윗하다",pr:"트윗",sec:"학습지 8",p:"v"},
+{en:"send",ko:"보내다",pr:"센드",sec:"학습지 8",p:"v"},
+{en:"receive",ko:"받다",pr:"리시브",sec:"학습지 8",p:"v"},
+{en:"billion",ko:"십억",pr:"빌리언",sec:"학습지 8",p:"n"},
+{en:"electronic",ko:"전자의",pr:"일렉트로닉",sec:"학습지 8",p:"a"},
+{en:"through",ko:"~를 통해",pr:"쓰루",sec:"학습지 8",p:"p"},
+{en:"public",ko:"공적인",pr:"퍼블릭",sec:"학습지 8",p:"a"},
+{en:"private",ko:"사적인",pr:"프라이빗",sec:"학습지 8",p:"a"},
+{en:"means",ko:"수단",pr:"민즈",sec:"학습지 8",p:"n"},
+{en:"prolific",ko:"(수가) 많은",pr:"프로리픽",sec:"학습지 8",p:"a"},
+{en:"researcher",ko:"연구자",pr:"리서처",sec:"학습지 8",p:"n"},
+{en:"worry",ko:"걱정하다",pr:"워리",sec:"학습지 8",p:"v"},
+{en:"face-to-face",ko:"대면하는",pr:"페이스 투 페이스",sec:"학습지 8",p:"a"},
+{en:"extinct",ko:"멸종한, 사라진",pr:"익스팅트",sec:"학습지 8",p:"a"},
+{en:"agree",ko:"동의하다",pr:"어그리",sec:"교과서 62~66",p:"v"},
+{en:"recycling",ko:"재활용",pr:"리사이클링",sec:"교과서 62~66",p:"n"},
+{en:"positive",ko:"긍정적인",pr:"파지티브",sec:"교과서 62~66",p:"a"},
+{en:"impact",ko:"영향",pr:"임팩트",sec:"교과서 62~66",p:"n"},
+{en:"effort",ko:"노력",pr:"에퍼트",sec:"교과서 62~66",p:"n"},
+{en:"harm",ko:"해를 입히다",pr:"함",sec:"교과서 62~66",p:"v"},
+{en:"environment",ko:"환경",pr:"인바이런먼트",sec:"교과서 62~66",p:"n"},
+{en:"instead",ko:"대신에",pr:"인스테드",sec:"교과서 62~66",p:"d"},
+{en:"create",ko:"만들어내다",pr:"크리에이트",sec:"교과서 62~66",p:"v"},
+{en:"waste",ko:"쓰레기",pr:"웨이스트",sec:"교과서 62~66",p:"n"},
+{en:"greasy",ko:"기름투성이의",pr:"그리시",sec:"교과서 62~66",p:"a"},
+{en:"soak",ko:"젖게 하다",pr:"소크",sec:"교과서 62~66",p:"v"},
+{en:"product",ko:"제품",pr:"프로덕트",sec:"교과서 62~66",p:"n"},
+{en:"bin",ko:"통, 함",pr:"빈",sec:"교과서 62~66",p:"n"},
+{en:"non-recyclable",ko:"재활용할 수 없는",pr:"논 리사이클러블",sec:"교과서 62~66",p:"a"},
+{en:"end up",ko:"결국 ~가 되다",pr:"엔드 업",sec:"교과서 62~66",p:"v"},
+{en:"landfill",ko:"쓰레기 매립지",pr:"랜드필",sec:"교과서 62~66",p:"n"},
+{en:"however",ko:"그러나, 하지만",pr:"하우에버",sec:"교과서 62~66",p:"d"},
+{en:"costly",ko:"비용이 많이 드는",pr:"코스틀리",sec:"교과서 62~66",p:"a"},
+{en:"delay",ko:"지연, 지체",pr:"딜레이",sec:"교과서 62~66",p:"n"},
+{en:"process",ko:"처리하다, 가공하다",pr:"프로세스",sec:"교과서 62~66",p:"v"},
+{en:"item",ko:"물건, 아이템",pr:"아이템",sec:"교과서 62~66",p:"n"},
+{en:"sort out",ko:"선별하다",pr:"소트 아웃",sec:"교과서 62~66",p:"v"},
+{en:"take",ko:"(시간이) 걸리다",pr:"테이크",sec:"교과서 62~66",p:"v"},
+{en:"pick out",ko:"~를 골라내다",pr:"픽 아웃",sec:"교과서 62~66",p:"v"},
+{en:"damage",ko:"손상을 주다",pr:"대미지",sec:"교과서 62~66",p:"v"},
+{en:"sorting",ko:"분류(하는)",pr:"소팅",sec:"교과서 62~66",p:"a"},
+{en:"cause",ko:"~로 하여금 ~하게 하다",pr:"코즈",sec:"교과서 62~66",p:"v"},
+{en:"temporarily",ko:"일시적으로",pr:"템포레릴리",sec:"교과서 62~66",p:"d"},
+{en:"shut down",ko:"중단시키다",pr:"셧 다운",sec:"교과서 62~66",p:"v"},
+{en:"repair",ko:"수리",pr:"리페어",sec:"교과서 62~66",p:"n"},
+{en:"put an end to",ko:"~을 끝내다",pr:"풋 언 엔드 투",sec:"교과서 62~66",p:"v"},
+{en:"make sure",ko:"확실하게 하다",pr:"메이크 슈어",sec:"교과서 62~66",p:"v"},
+{en:"recyclable",ko:"재활용하려는 물건",pr:"리사이클러블",sec:"교과서 62~66",p:"n"},
+{en:"remaining",ko:"남아있는",pr:"리메이닝",sec:"교과서 62~66",p:"a"},
+{en:"liquid",ko:"액체",pr:"리퀴드",sec:"교과서 62~66",p:"n"},
+{en:"jar",ko:"용기, (잼)병",pr:"자",sec:"교과서 62~66",p:"n"},
+{en:"remove",ko:"제거하다",pr:"리무브",sec:"교과서 62~66",p:"v"},
+{en:"label",ko:"라벨, 상표",pr:"레이블",sec:"교과서 62~66",p:"n"},
+{en:"toss",ko:"던지다",pr:"토스",sec:"교과서 62~66",p:"v"},
+{en:"ensure",ko:"확실하게 하다",pr:"인슈어",sec:"교과서 62~66",p:"v"},
+{en:"various",ko:"다양한",pr:"베리어스",sec:"교과서 62~66",p:"a"},
+{en:"material",ko:"재료",pr:"머티리얼",sec:"교과서 62~66",p:"n"},
+{en:"whether",ko:"~인지, ~이든",pr:"웨더",sec:"교과서 62~66",p:"p"},
+{en:"be made of",ko:"~로 만들어지다",pr:"비 메이드 오브",sec:"교과서 62~66",p:"v"},
+{en:"guideline",ko:"지침, 가이드라인",pr:"가이드라인",sec:"교과서 62~66",p:"n"},
+{en:"local",ko:"지방의",pr:"로컬",sec:"교과서 62~66",p:"a"},
+{en:"government",ko:"정부, 행정권",pr:"거버먼트",sec:"교과서 62~66",p:"n"},
+{en:"lastly",ko:"마지막으로",pr:"라스틀리",sec:"교과서 62~66",p:"d"},
+{en:"in doubt",ko:"의심하여, 불확실하여",pr:"인 다우트",sec:"교과서 62~66",p:"p"},
+{en:"unsure",ko:"확신이 없는",pr:"언슈어",sec:"교과서 62~66",p:"a"},
+{en:"actually",ko:"실제로",pr:"액추얼리",sec:"교과서 62~66",p:"d"},
+{en:"comfort",ko:"안도, 위안",pr:"컴포트",sec:"교과서 62~66",p:"n"},
+{en:"live without",ko:"~없이 살다",pr:"리브 위드아웃",sec:"교과서 62~66",p:"v"},
+{en:"properly",ko:"적절하게, 제대로",pr:"프로퍼리",sec:"교과서 62~66",p:"d"},
+{en:"this is why",ko:"이런 이유로",pr:"디스 이즈 와이",sec:"교과서 62~66",p:"p"},
+{en:"hop",ko:"깡충 뛰다",pr:"합",sec:"교과서 62~66",p:"v"},
+{en:"concern",ko:"~와 관련있다",pr:"컨선",sec:"교과서 84~88",p:"v"},
+{en:"wisely",ko:"현명하게",pr:"와이즐리",sec:"교과서 84~88",p:"d"},
+{en:"rational",ko:"합리적인, 이성적인",pr:"래셔널",sec:"교과서 84~88",p:"a"},
+{en:"not as ~ as",ko:"...만큼 ~하지 않다",pr:"낫 애즈 애즈",sec:"교과서 84~88",p:"p"},
+{en:"influence",ko:"영향을 미치다",pr:"인플루언스",sec:"교과서 84~88",p:"v"},
+{en:"psychological",ko:"심리적인",pr:"사이콜로지컬",sec:"교과서 84~88",p:"a"},
+{en:"factor",ko:"요인, 요소",pr:"팩터",sec:"교과서 84~88",p:"n"},
+{en:"presentation",ko:"발표",pr:"프레젠테이션",sec:"교과서 84~88",p:"n"},
+{en:"price",ko:"가격을 책정하다",pr:"프라이스",sec:"교과서 84~88",p:"v"},
+{en:"assume",ko:"추측하다",pr:"어슘",sec:"교과서 84~88",p:"v"},
+{en:"mean",ko:"의미하다",pr:"민",sec:"교과서 84~88",p:"v"},
+{en:"go on",ko:"계속하다",pr:"고 온",sec:"교과서 84~88",p:"v"},
+{en:"feature",ko:"기능, 특징",pr:"피처",sec:"교과서 84~88",p:"n"},
+{en:"justify",ko:"(타당함을) 보여주다",pr:"저스티파이",sec:"교과서 84~88",p:"v"},
+{en:"worth ~ing",ko:"~할 가치가 있는",pr:"워쓰 잉",sec:"교과서 84~88",p:"a"},
+{en:"thrill",ko:"전율하게 하다",pr:"쓰릴",sec:"교과서 84~88",p:"v"},
+{en:"announce",ko:"알리다",pr:"어나운스",sec:"교과서 84~88",p:"v"},
+{en:"go wild",ko:"열광하다",pr:"고 와일드",sec:"교과서 84~88",p:"v"},
+{en:"affordable",ko:"구매할 만한",pr:"어포더블",sec:"교과서 84~88",p:"a"},
+{en:"price tag",ko:"가격표",pr:"프라이스 태그",sec:"교과서 84~88",p:"n"},
+{en:"comparison",ko:"비교, 대조",pr:"컴패리슨",sec:"교과서 84~88",p:"n"},
+{en:"anchor",ko:"닻, 닻을 내리다",pr:"앵커",sec:"교과서 84~88",p:"n"},
+{en:"to one's advantage",ko:"~에게 유리하게",pr:"투 원스 어드밴티지",sec:"교과서 84~88",p:"p"},
+{en:"work",ko:"작용하다, 효과가 있다",pr:"워크",sec:"교과서 84~88",p:"v"},
+{en:"tend to",ko:"~하는 경향이 있다",pr:"텐드 투",sec:"교과서 84~88",p:"v"},
+{en:"rely on",ko:"의존하다",pr:"릴라이 온",sec:"교과서 84~88",p:"v"},
+{en:"even though",ko:"~라 할지라도",pr:"이븐 도우",sec:"교과서 84~88",p:"p"},
+{en:"beyond",ko:"~을 넘어서",pr:"비욘드",sec:"교과서 84~88",p:"p"},
+{en:"budget",ko:"예산",pr:"버짓",sec:"교과서 84~88",p:"n"},
+{en:"naturally",ko:"자연스럽게",pr:"내추럴리",sec:"교과서 84~88",p:"d"},
+{en:"draw",ko:"끌어당기다",pr:"드로",sec:"교과서 84~88",p:"v"},
+{en:"serve",ko:"역할을 하다",pr:"서브",sec:"교과서 84~88",p:"v"},
+{en:"discount",ko:"할인하다",pr:"디스카운트",sec:"교과서 84~88",p:"v"},
+{en:"reasonable",ko:"(가격이) 합리적인",pr:"리저너블",sec:"교과서 84~88",p:"a"},
+{en:"encourage",ko:"권장하다, 장려하다",pr:"인커리지",sec:"교과서 84~88",p:"v"},
+{en:"purchase",ko:"구매",pr:"퍼처스",sec:"교과서 84~88",p:"n"},
+{en:"give",ko:"주다",pr:"기브",sec:"교과서 84~88",p:"v"},
+{en:"tell",ko:"말하다",pr:"텔",sec:"교과서 84~88",p:"v"},
+{en:"either A or B",ko:"A 또는 B",pr:"이더 에이 오어 비",sec:"교과서 84~88",p:"p"},
+{en:"preference",ko:"선호도",pr:"프레퍼런스",sec:"교과서 84~88",p:"n"},
+{en:"suggest",ko:"암시하다",pr:"서제스트",sec:"교과서 84~88",p:"v"},
+{en:"roughly",ko:"대략",pr:"러플리",sec:"교과서 84~88",p:"d"},
+{en:"trade",ko:"거래하다",pr:"트레이드",sec:"교과서 84~88",p:"v"},
+{en:"willing",ko:"기꺼이 ~하는",pr:"윌링",sec:"교과서 84~88",p:"a"},
+{en:"value",ko:"가치있게 여기다",pr:"밸류",sec:"교과서 84~88",p:"v"},
+{en:"own",ko:"소유하다",pr:"오운",sec:"교과서 84~88",p:"v"},
+{en:"endowment",ko:"보유, 소유(한 자질)",pr:"인다우먼트",sec:"교과서 84~88",p:"n"},
+{en:"effect",ko:"효과",pr:"이펙트",sec:"교과서 84~88",p:"n"},
+{en:"give up",ko:"포기하다",pr:"기브 업",sec:"교과서 84~88",p:"v"},
+{en:"strategy",ko:"전략",pr:"스트래티지",sec:"교과서 84~88",p:"n"},
+{en:"offer",ko:"제공하다",pr:"오퍼",sec:"교과서 84~88",p:"v"},
+{en:"free trial",ko:"무료 체험",pr:"프리 트라이얼",sec:"교과서 84~88",p:"n"},
+{en:"once",ko:"일단 ~하면, 한번",pr:"원스",sec:"교과서 84~88",p:"p"},
+{en:"ownership",ko:"소유권",pr:"오너십",sec:"교과서 84~88",p:"n"},
+{en:"even if",ko:"비록 ~라 해도",pr:"이븐 이프",sec:"교과서 84~88",p:"p"},
+{en:"temporary",ko:"일시적인",pr:"템퍼러리",sec:"교과서 84~88",p:"a"},
+{en:"consequently",ko:"결과적으로",pr:"컨시퀀틀리",sec:"교과서 84~88",p:"d"},
+{en:"policy",ko:"정책",pr:"폴리시",sec:"교과서 84~88",p:"n"},
+{en:"return",ko:"반품",pr:"리턴",sec:"교과서 84~88",p:"n"},
+{en:"within",ko:"~이내에",pr:"위딘",sec:"교과서 84~88",p:"p"},
+{en:"deal",ko:"거래",pr:"딜",sec:"교과서 84~88",p:"n"},
+{en:"refund",ko:"환불",pr:"리펀드",sec:"교과서 84~88",p:"n"},
+{en:"even",ko:"심지어",pr:"이븐",sec:"교과서 84~88",p:"d"},
+{en:"establish",ko:"수립하다",pr:"이스태블리시",sec:"교과서 84~88",p:"v"},
+{en:"unlikely",ko:"~할 것 같지 않은",pr:"언라이클리",sec:"교과서 84~88",p:"a"},
+{en:"spending",ko:"소비",pr:"스펜딩",sec:"교과서 84~88",p:"n"},
+{en:"appeal",ko:"(흥미)를 끌다",pr:"어필",sec:"교과서 84~88",p:"v"},
+{en:"lecture",ko:"강의",pr:"렉처",sec:"교과서 84~88",p:"n"},
+{en:"reflect on",ko:"되돌아보다",pr:"리플렉트 온",sec:"교과서 84~88",p:"v"},
+{en:"irrational",ko:"비합리적인",pr:"이래셔널",sec:"교과서 84~88",p:"a"},
+];
+const _seen={};const WORDS=RAW.filter(w=>{const k=w.en.toLowerCase().trim();if(_seen[k])return false;_seen[k]=1;return true;});
+const WORD_BY_EN={}; WORDS.forEach(w=>WORD_BY_EN[w.en.toLowerCase()]=w);
+
+/* ============ EXAM BANKS ============ */
+// 어휘선택: {s:"...(B)...", a:"answer", ko:"..."}
+const CHOICE=[
+{s:"Happiness does not depend on (B) wealth, but on relative wealth.",a:"absolute",ko:"행복은 절대적인 부가 아니라 상대적인 부에 달려 있다."},
+{s:"People value their wealth (B) to those around them.",a:"relative",ko:"사람들은 주변 사람과 비교한 상대적인 부를 중시한다."},
+{s:"The monkeys were initially perfectly (B) with a reward of cucumbers.",a:"content",ko:"원숭이들은 처음에 오이 보상에 완전히 만족했다."},
+{s:"The resulting (B) brought only discontent among the monkeys.",a:"inequality",ko:"그 결과로 생긴 불평등은 불만족만을 가져왔다."},
+{s:"Greater inequality brought only (B) to the group.",a:"discontent",ko:"더 큰 불평등은 그 무리에게 불만족만 가져왔다."},
+{s:"Employees compared their (B) with that of their peers.",a:"salary",ko:"직원들은 자신의 급여를 동료의 급여와 비교했다."},
+{s:"They discovered they were paid below the (B).",a:"average",ko:"그들은 평균 이하로 급여를 받는다는 것을 알았다."},
+{s:"The wish to be alone is strong, but its (B) varies from person to person.",a:"intensity",ko:"혼자 있고 싶은 바람은 강하지만 그 강도는 사람마다 다르다."},
+{s:"An equally impelling (B) is to seek the company of others.",a:"impulse",ko:"똑같이 뿌리칠 수 없는 충동은 다른 사람과 함께하려는 것이다."},
+{s:"We cannot exist for long without seeking (B).",a:"companionship",ko:"우리는 교우 관계를 추구하지 않고는 오래 존재할 수 없다."},
+{s:"We need an (B) that is unique and separate from anyone else.",a:"identity",ko:"우리는 누구와도 구별되는 고유한 정체성을 필요로 한다."},
+{s:"We need others to give us love, support, and (B).",a:"approval",ko:"우리는 사랑, 지지, 인정을 받기를 필요로 한다."},
+{s:"Technologies penetrated the world at an (B) rate.",a:"enormous",ko:"기술은 엄청난 속도로 세계에 침투했다."},
+{s:"Non-voice communications have become the (B) rather than the rule.",a:"norm",ko:"비음성 통신이 규칙이라기보다 규범이 되었다."},
+{s:"These media have become so (B) that researchers worry.",a:"prolific",ko:"이 매체들이 너무 많아져서 연구자들이 걱정한다."},
+{s:"Researchers worry that face-to-face talk could become (B).",a:"extinct",ko:"연구자들은 대면 대화가 사라질 수 있다고 걱정한다."},
+{s:"Recycling is an easy way to make a (B) impact on the planet.",a:"positive",ko:"재활용은 지구에 긍정적인 영향을 주는 쉬운 방법이다."},
+{s:"The biggest problem with wishcycling is that it creates more (B).",a:"waste",ko:"위시사이클링의 가장 큰 문제는 더 많은 쓰레기를 만든다는 것이다."},
+{s:"Non-recyclable items end up in a (B).",a:"landfill",ko:"재활용 불가능한 물품은 결국 매립지로 간다."},
+{s:"Wishcycling also leads to a costly (B).",a:"delay",ko:"위시사이클링은 또한 비용이 많이 드는 지연을 초래한다."},
+{s:"Most people are not as (B) as they think.",a:"rational",ko:"대부분의 사람은 자신이 생각하는 만큼 이성적이지 않다."},
+{s:"Humans are easily influenced by a (B) factor.",a:"psychological",ko:"인간은 심리적 요인에 쉽게 영향을 받는다."},
+{s:"The tablet suddenly seemed (B) to everyone.",a:"affordable",ko:"그 태블릿은 갑자기 모두에게 구매할 만하게 보였다."},
+{s:"The $499 price seemed cheaper in (B).",a:"comparison",ko:"499달러 가격은 비교했을 때 더 싸 보였다."},
+{s:"The original price serves as an (B).",a:"anchor",ko:"원래 가격은 닻 역할을 한다."},
+{s:"Anchoring makes the price appear more (B).",a:"reasonable",ko:"닻 내리기는 가격이 더 합리적으로 보이게 한다."},
+{s:"The group showed an equal (B) for the two items.",a:"preference",ko:"그 그룹은 두 물품에 동등한 선호를 보였다."},
+{s:"This is the basic idea of the (B) effect.",a:"endowment",ko:"이것이 소유 효과의 기본 개념이다."},
+{s:"Companies use it as a marketing (B).",a:"strategy",ko:"기업들은 그것을 마케팅 전략으로 사용한다."},
+{s:"They feel ownership even if it is (B).",a:"temporary",ko:"비록 일시적일지라도 그들은 소유감을 느낀다."},
+{s:"A free-return (B) is another example.",a:"policy",ko:"무료 반품 정책은 또 다른 예이다."},
+{s:"You can get a (B) even after using the item.",a:"refund",ko:"물품을 사용한 후에도 환불을 받을 수 있다."},
+{s:"The price is still beyond your (B).",a:"budget",ko:"가격은 여전히 당신의 예산을 넘어선다."},
+{s:"The lecture explains the reasons behind (B) purchasing decisions.",a:"irrational",ko:"그 강의는 비합리적인 구매 결정의 이유를 설명한다."},
+// 새 예문
+{s:"She made an (B) decision without thinking carefully.",a:"irrational",ko:"그녀는 신중히 생각하지 않고 비합리적인 결정을 내렸다."},
+{s:"The hotel gave us a full (B) for the cancelled room.",a:"refund",ko:"호텔은 취소된 방에 전액 환불을 해주었다."},
+{s:"He felt a sudden (B) to buy the jacket.",a:"impulse",ko:"그는 그 재킷을 사고 싶은 갑작스러운 충동을 느꼈다."},
+{s:"The two products are (B) in quality.",a:"equal",ko:"그 두 제품은 품질이 동등하다."},
+{s:"Always try to spend your money (B).",a:"wisely",ko:"항상 돈을 현명하게 쓰려고 노력하라."},
+{s:"If you are (B), don't recycle the item.",a:"unsure",ko:"확신이 없으면 그 물품을 재활용하지 마라."},
+{s:"News now spreads at an (B) speed.",a:"enormous",ko:"뉴스는 이제 엄청난 속도로 퍼진다."},
+{s:"Working late has become the (B) here.",a:"norm",ko:"늦게까지 일하는 것이 이곳의 규범이 되었다."},
+{s:"Some animals may become (B) soon.",a:"extinct",ko:"일부 동물들은 곧 멸종할 수 있다."},
+{s:"We must (B) that the items are clean.",a:"ensure",ko:"우리는 그 물품들이 깨끗한지 확실히 해야 한다."},
+{s:"Prices may (B) from store to store.",a:"vary",ko:"가격은 가게마다 다를 수 있다."},
+{s:"He could not (B) his rude behavior.",a:"justify",ko:"그는 자신의 무례한 행동을 정당화할 수 없었다."},
+{s:"The company will (B) a new office next year.",a:"establish",ko:"그 회사는 내년에 새 사무실을 세울 것이다."},
+{s:"Heavy rain can (B) the old bridge.",a:"damage",ko:"폭우는 그 낡은 다리를 손상시킬 수 있다."},
+{s:"Scientists tried to (B) the number of birds.",a:"estimate",ko:"과학자들은 새의 수를 추정하려 했다."},
+{s:"Good advertising can (B) to our emotions.",a:"appeal",ko:"좋은 광고는 우리의 감정에 호소할 수 있다."},
+{s:"Take (B) in knowing you did your best.",a:"comfort",ko:"최선을 다했다는 걸 알고 위안을 얻어라."},
+{s:"We should always (B) advice from experts.",a:"seek",ko:"우리는 항상 전문가의 조언을 구해야 한다."},
+{s:"The survey showed a clear (B) for the cheaper brand.",a:"preference",ko:"그 설문은 더 싼 브랜드에 대한 분명한 선호를 보여주었다."},
+{s:"This decision was completely (B).",a:"irrational",ko:"이 결정은 완전히 비합리적이었다."},
+];
+// 어휘변형: {s, base, form, ko}
+const TRANSFORM=[
+{s:"Two monkeys were content when they successfully (B) a task.",base:"perform",form:"performed",ko:"두 원숭이는 과제를 성공적으로 수행했을 때 만족했다."},
+{s:"The monkey (B) plain cucumbers became enraged.",base:"receive",form:"receiving",ko:"평범한 오이를 받은 원숭이는 분노했다."},
+{s:"The monkeys' economy had (B), since grapes are better.",base:"grow",form:"grown",ko:"포도가 더 좋으므로 원숭이들의 경제는 성장했었다."},
+{s:"Its intensity (B) from person to person.",base:"vary",form:"varies",ko:"그 강도는 사람마다 다르다."},
+{s:"Similar technologies have (B) the world at an enormous rate.",base:"penetrate",form:"penetrated",ko:"유사한 기술들이 엄청난 속도로 세계에 침투했다."},
+{s:"As more time is (B) on mobile devices, emoticon use grew.",base:"spend",form:"spent",ko:"모바일 기기에 더 많은 시간이 쓰이면서 이모티콘 사용이 늘었다."},
+{s:"Users have (B), pinned, and tweeted billions of messages.",base:"post",form:"posted",ko:"사용자들은 수십억 개의 메시지를 게시했다."},
+{s:"The subscriptions almost equaled the (B) number of individuals.",base:"estimate",form:"estimated",ko:"구독 수는 추정된 개인의 수와 거의 같았다."},
+{s:"Your efforts may sometimes be (B) the environment.",base:"harm",form:"harming",ko:"당신의 노력이 때때로 환경에 해를 끼치고 있을 수 있다."},
+{s:"(B) more waste is not the only problem.",base:"create",form:"creating",ko:"더 많은 쓰레기를 만드는 것이 유일한 문제는 아니다."},
+{s:"Non-recyclable items must be (B) out first.",base:"sort",form:"sorted",ko:"재활용 불가능한 물품이 먼저 선별되어야 한다."},
+{s:"Wishcycled items damage the machines, (B) them to shut down.",base:"cause",form:"causing",ko:"위시사이클된 물품은 기계를 손상시켜 가동을 멈추게 한다."},
+{s:"Humans are easily (B) by psychological factors.",base:"influence",form:"influenced",ko:"인간은 심리적 요인에 쉽게 영향을 받는다."},
+{s:"Most people (B) it meant $999.",base:"assume",form:"assumed",ko:"대부분의 사람은 그것이 999달러를 의미한다고 추측했다."},
+{s:"I am (B) to announce that the price starts at just $499.",base:"thrill",form:"thrilled",ko:"가격이 단 499달러부터라고 알리게 되어 전율을 느낍니다."},
+{s:"Naturally, people are more (B) to the second pair.",base:"draw",form:"drawn",ko:"자연스럽게 사람들은 두 번째 쌍에 더 끌린다."},
+{s:"The bridge was badly (B) by the storm.",base:"damage",form:"damaged",ko:"그 다리는 폭풍으로 심하게 손상되었다."},
+{s:"Customers (B) the product more after owning it.",base:"value",form:"valued",ko:"고객들은 제품을 소유한 후 그것을 더 가치 있게 여겼다."},
+{s:"Many homes have been (B) by smartphones.",base:"penetrate",form:"penetrated",ko:"많은 가정이 스마트폰에 의해 침투되었다."},
+{s:"The recyclables were (B) before processing.",base:"sort",form:"sorted",ko:"재활용품은 처리 전에 선별되었다."},
+];
+// 문장배열: {pre, ans, post, ko}  (ans 토큰을 섞어 칩으로)
+const ARRANGE=[
+{pre:"Most people agree that recycling is an easy way",ans:"to make a positive impact on the planet",post:"",ko:"대부분의 사람들은 재활용이 지구에 긍정적인 영향을 주는 쉬운 방법이라는 데 동의한다."},
+{pre:"The biggest problem with wishcycling is",ans:"that it creates more waste",post:"",ko:"위시사이클링의 가장 큰 문제는 그것이 더 많은 쓰레기를 만든다는 것이다."},
+{pre:"For example, if you wishcycle a greasy pizza box, it can",ans:"soak clean paper products with oil",post:"",ko:"예를 들어 기름투성이 피자 상자를 위시사이클하면 깨끗한 종이 제품을 기름으로 적실 수 있다."},
+{pre:"Then everything in the recycling bin will become",ans:"non-recyclable and end up in a landfill",post:"",ko:"그러면 재활용 통의 모든 것이 재활용 불가능해져 결국 매립지로 가게 된다."},
+{pre:"To process recyclable items, non-recyclable items",ans:"must be sorted out first",post:"",ko:"재활용 가능한 물품을 처리하려면 재활용 불가능한 물품이 먼저 선별되어야 한다."},
+{pre:"Wishcycled items can also damage the machines,",ans:"causing them to be temporarily shut down",post:"",ko:"위시사이클된 물품은 기계를 손상시켜 일시적으로 가동을 멈추게 할 수 있다."},
+{pre:"First, make sure your",ans:"recyclables are empty, clean, and dry",post:"",ko:"먼저 재활용품이 비어 있고 깨끗하고 건조한지 확실히 하라."},
+{pre:"Shake out any",ans:"remaining liquid from bottles and jars",post:"",ko:"병과 용기에 남아 있는 액체를 털어내라."},
+{pre:"After washing them, you also need to",ans:"remove the labels",post:"",ko:"그것들을 씻은 후 라벨도 제거해야 한다."},
+{pre:"This simple process will",ans:"ensure that all the items can be recycled",post:"",ko:"이 간단한 과정은 모든 물품이 재활용될 수 있도록 보장한다."},
+{pre:"Second, learn about the meanings of",ans:"various recycling symbols",post:"",ko:"둘째, 다양한 재활용 기호의 의미를 배워라."},
+{pre:"This symbol means the",ans:"product is made of two different materials",post:"",ko:"이 기호는 그 제품이 두 가지 다른 재료로 만들어졌음을 의미한다."},
+{pre:"Third, check the recycling",ans:"guidelines for your local area",post:"",ko:"셋째, 당신의 지역에 대한 재활용 지침을 확인하라."},
+{pre:"Lastly, don't",ans:"recycle an item when in doubt",post:"",ko:"마지막으로 의심스러울 때는 물품을 재활용하지 마라."},
+{pre:"The good news is that 75 percent of our waste can be recycled when it",ans:"is done properly",post:"",ko:"좋은 소식은 쓰레기의 75%가 제대로 처리되면 재활용될 수 있다는 것이다."},
+{pre:"The truth is that most people are not as",ans:"rational as they think",post:"",ko:"진실은 대부분의 사람이 생각하는 만큼 이성적이지 않다는 것이다."},
+{pre:"This is because human beings are easily",ans:"influenced by psychological factors",post:"",ko:"이는 인간이 심리적 요인에 쉽게 영향을 받기 때문이다."},
+{pre:"He went on to talk about the",ans:"features of the tablet",post:"",ko:"그는 계속해서 그 태블릿의 기능에 대해 이야기했다."},
+{pre:"He continued to",ans:"justify why the tablet was worth buying",post:"",ko:"그는 계속해서 그 태블릿이 살 가치가 있는 이유를 보여주었다."},
+{pre:"The tablet suddenly seemed",ans:"affordable to everyone",post:"",ko:"그 태블릿은 갑자기 모두에게 구매할 만하게 보였다."},
+{pre:"It works because people",ans:"tend to rely on the first piece of information",post:"",ko:"그것이 효과가 있는 이유는 사람들이 처음 받는 정보에 의존하는 경향이 있기 때문이다."},
+{pre:"You think it's",ans:"affordable even though the price is still beyond your budget",post:"",ko:"가격이 여전히 예산을 넘어서는데도 당신은 그것이 살 만하다고 생각한다."},
+{pre:"Naturally, people are more",ans:"drawn to the second pair",post:"",ko:"자연스럽게 사람들은 두 번째 쌍에 더 끌린다."},
+{pre:"This is because the original price",ans:"serves as an anchor",post:"",ko:"이는 원래 가격이 닻 역할을 하기 때문이다."},
+{pre:"Stores use price anchoring as a way to",ans:"encourage purchases",post:"",ko:"상점들은 가격 닻 내리기를 구매를 장려하는 방법으로 사용한다."},
+{pre:"A third group was told to choose",ans:"either a chocolate bar or a coffee mug",post:"",ko:"세 번째 그룹은 초콜릿 바나 커피 머그 중 하나를 고르라는 말을 들었다."},
+{pre:"This group showed an",ans:"equal preference for the two items",post:"",ko:"이 그룹은 두 물품에 동등한 선호를 보였다."},
+{pre:"This suggested that",ans:"roughly half of the groups would trade their items",post:"",ko:"이는 그룹의 대략 절반이 자신의 물품을 교환할 것임을 시사했다."},
+{pre:"Only about 10 percent of the students were",ans:"willing to make the exchange",post:"",ko:"학생들 중 약 10%만이 기꺼이 교환하려 했다."},
+{pre:"This is because people",ans:"value something more when they own it",post:"",ko:"이는 사람들이 무언가를 소유할 때 그것을 더 가치 있게 여기기 때문이다."},
+{pre:"People are less",ans:"likely to give up what they already have",post:"",ko:"사람들은 이미 가진 것을 포기할 가능성이 더 적다."},
+{pre:"Companies often",ans:"use the endowment effect as a marketing strategy",post:"",ko:"기업들은 종종 소유 효과를 마케팅 전략으로 사용한다."},
+{pre:"For example, many streaming companies",ans:"offer free trials to customers",post:"",ko:"예를 들어 많은 스트리밍 회사들이 고객에게 무료 체험을 제공한다."},
+{pre:"Once customers use the free trial, they feel",ans:"ownership of that service",post:", even if it's temporary.",ko:"일단 무료 체험을 사용하면 비록 일시적일지라도 그 서비스에 대한 소유감을 느낀다."},
+{pre:"Consequently, they are",ans:"willing to pay to continue to own it",post:"",ko:"결과적으로 그들은 기꺼이 돈을 내고 계속 소유하려 한다."},
+{pre:"It seems like a good deal, since you can get a",ans:"refund even after using the item",post:"",ko:"물품을 사용한 후에도 환불받을 수 있으므로 좋은 거래처럼 보인다."},
+{pre:"But once you take this deal and",ans:"establish ownership of the watch",post:", it is unlikely that you will return it.",ko:"하지만 일단 이 거래를 받아들이고 시계의 소유권을 확립하면 반품할 가능성은 낮다."},
+{pre:"Our spending can be",ans:"influenced by factors that appeal to our emotions",post:"",ko:"우리의 소비는 감정에 호소하는 요인들에 의해 영향을 받을 수 있다."},
+{pre:"People's happiness depends not on absolute wealth, but",ans:"rather on their wealth relative to those around them",post:"",ko:"사람들의 행복은 절대적 부가 아니라 오히려 주변과 비교한 상대적 부에 달려 있다."},
+{pre:"The monkey receiving plain cucumbers became enraged,",ans:"throwing the vegetable at its handler",post:"",ko:"평범한 오이를 받은 원숭이는 분노하여 그 채소를 조련사에게 던졌다."},
+{pre:"But the resulting",ans:"inequality brought only discontent",post:"",ko:"그러나 그 결과로 생긴 불평등은 불만족만을 가져왔다."},
+{pre:"Although the wish to be alone is often strong, its",ans:"intensity varies from person to person",post:"",ko:"혼자 있고 싶은 바람은 종종 강하지만 그 강도는 사람마다 다르다."},
+{pre:"An equally",ans:"impelling impulse is to seek the company of others",post:"",ko:"똑같이 뿌리칠 수 없는 충동은 다른 사람들과 함께하기를 추구하는 것이다."},
+{pre:"We need other people to",ans:"provide us with love, support, and approval",post:"",ko:"우리는 다른 사람들이 우리에게 사랑, 지지, 인정을 제공해 주기를 필요로 한다."},
+{pre:"We need others to confirm that we have an",ans:"identity that is unique and separate from anyone else",post:"",ko:"우리는 누구와도 구별되는 고유한 정체성을 가졌음을 확인받기를 필요로 한다."},
+{pre:"Mobile communications have changed the way we",ans:"interact with our computers",post:"",ko:"모바일 통신은 우리가 컴퓨터와 상호작용하는 방식을 바꾸었다."},
+{pre:"Similar technologies have",ans:"penetrated the world at an enormous rate",post:"",ko:"유사한 기술들은 엄청난 속도로 세계에 침투했다."},
+{pre:"Non-voice communications have become the",ans:"norm rather than the rule",post:"",ko:"비음성 통신이 규칙이라기보다 규범이 되었다."},
+{pre:"Researchers have worried that",ans:"face-to-face communications could become extinct",post:"",ko:"연구자들은 대면 소통이 사라질 수 있다고 우려해 왔다."},
+{pre:"Those discovering they were paid below the average became more",ans:"likely to seek a new job",post:"",ko:"평균 이하 급여를 알게 된 사람들은 새 직장을 찾을 가능성이 더 높아졌다."},
+// 새 예문
+{pre:"She decided to",ans:"purchase a new laptop online",post:"",ko:"그녀는 새 노트북을 온라인으로 구매하기로 결정했다."},
+{pre:"The teacher asked us to",ans:"reflect on our own mistakes",post:"",ko:"선생님은 우리에게 우리 자신의 실수를 되돌아보라고 했다."},
+{pre:"This discount makes the price look more",ans:"reasonable than before",post:"",ko:"이 할인은 가격이 이전보다 더 합리적으로 보이게 한다."},
+{pre:"The store offers a full",ans:"refund within thirty days",post:"",ko:"그 가게는 30일 이내에 전액 환불을 제공한다."},
+{pre:"Many customers",ans:"rely on online reviews",post:"",ko:"많은 고객들이 온라인 후기에 의존한다."},
+{pre:"We should",ans:"encourage students to read more",post:"",ko:"우리는 학생들이 더 많이 읽도록 장려해야 한다."},
+{pre:"The new policy will",ans:"influence our daily lives",post:"",ko:"그 새 정책은 우리의 일상생활에 영향을 미칠 것이다."},
+{pre:"He tried to",ans:"justify his late arrival",post:"",ko:"그는 자신의 늦은 도착을 정당화하려 했다."},
+{pre:"The company plans to",ans:"establish a new branch abroad",post:"",ko:"그 회사는 해외에 새 지점을 세울 계획이다."},
+{pre:"These small habits can",ans:"damage your health over time",post:"",ko:"이런 작은 습관들이 시간이 지나면 건강을 손상시킬 수 있다."},
+{pre:"Please",ans:"remove your shoes at the door",post:"",ko:"문 앞에서 신발을 벗어 주세요."},
+{pre:"The scientists tried to",ans:"estimate the size of the population",post:"",ko:"과학자들은 그 개체군의 크기를 추정하려 했다."},
+{pre:"Prices may",ans:"vary from store to store",post:"",ko:"가격은 가게마다 다를 수 있다."},
+{pre:"We need to",ans:"ensure that everyone is safe",post:"",ko:"우리는 모두가 안전한지 확실히 해야 한다."},
+{pre:"Most people",ans:"tend to forget small details",post:"",ko:"대부분의 사람은 작은 세부 사항을 잊는 경향이 있다."},
+{pre:"The price is far",ans:"beyond what I can afford",post:"",ko:"그 가격은 내가 감당할 수 있는 것을 훨씬 넘어선다."},
+{pre:"Good advertising can",ans:"appeal to our emotions",post:"",ko:"좋은 광고는 우리의 감정에 호소할 수 있다."},
+{pre:"She always tries to spend her money",ans:"wisely and carefully",post:"",ko:"그녀는 항상 돈을 현명하고 신중하게 쓰려고 한다."},
+{pre:"The factory had to",ans:"shut down for repairs",post:"",ko:"그 공장은 수리를 위해 가동을 멈춰야 했다."},
+{pre:"He felt a strong",ans:"impulse to buy the watch",post:"",ko:"그는 그 시계를 사고 싶은 강한 충동을 느꼈다."},
+{pre:"Their friendship gave her a sense of",ans:"companionship and comfort",post:"",ko:"그들의 우정은 그녀에게 교우 관계와 위안을 주었다."},
+{pre:"Smartphones have",ans:"penetrated almost every home",post:"",ko:"스마트폰은 거의 모든 가정에 침투했다."},
+{pre:"Many species could become",ans:"extinct in the future",post:"",ko:"많은 종이 미래에 멸종할 수 있다."},
+{pre:"Our team will",ans:"interact with new clients today",post:"",ko:"우리 팀은 오늘 새 고객들과 상호작용할 것이다."},
+{pre:"Please",ans:"toss the bottle into the bin",post:"",ko:"그 병을 통에 던져 넣어 주세요."},
+{pre:"The manager decided to",ans:"offer a discount to members",post:"",ko:"그 매니저는 회원들에게 할인을 제공하기로 했다."},
+{pre:"We should always",ans:"seek advice from experts",post:"",ko:"우리는 항상 전문가의 조언을 구해야 한다."},
+{pre:"The store will",ans:"process your order tomorrow",post:"",ko:"그 가게는 내일 당신의 주문을 처리할 것이다."},
+{pre:"This decision was completely",ans:"irrational and risky",post:"",ko:"이 결정은 완전히 비합리적이고 위험했다."},
+];
+
+/* ============ HELPERS ============ */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const SCREENS=["screen-home","screen-vstart","screen-quiz","screen-flash","screen-result"];
+function show(id){SCREENS.forEach(s=>$(s).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo(0,0);}
+let voices=[];
+function loadVoices(){voices=window.speechSynthesis?speechSynthesis.getVoices():[];}
+if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function speak(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[~()]/g,'').trim());u.lang='en-US';u.rate=.92;const v=voices.find(x=>/en[-_]US/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u);}
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9가-힣 ]/g,'').replace(/\s+/g,' ').trim();}
+// vocab answer matching (Korean)
+function normKo(s){return s.replace(/[\s.,~·]/g,'').replace(/\(.*?\)/g,'').toLowerCase();}
+function acceptableSet(ko){const set=new Set();set.add(normKo(ko));set.add(normKo(ko.replace(/\(.*?\)/g,'')));ko.split(/[,/]/).forEach(p=>{const x=p.trim();set.add(normKo(x));set.add(normKo(x.replace(/^[~]?[을를이가은는의와과에]/,'')));});set.delete('');return set;}
+function isCorrectKo(input,ko){const u=normKo(input);if(!u)return false;return acceptableSet(ko).has(u);}
+// same-pos meaning distractors
+function meaningDistractors(word,n){
+  let pool=shuffle(WORDS.filter(w=>w.p===word.p && w.ko!==word.ko));
+  let res=[]; const used=new Set([word.ko]);
+  for(const w of pool){if(!used.has(w.ko)){res.push(w.ko);used.add(w.ko);}if(res.length>=n)break;}
+  if(res.length<n){for(const w of shuffle(WORDS.slice())){if(!used.has(w.ko)){res.push(w.ko);used.add(w.ko);}if(res.length>=n)break;}}
+  return res.slice(0,n);
+}
+// same-pos english-word distractors (for exam type1)
+function wordDistractors(answerEn,n){
+  const aw=WORD_BY_EN[answerEn.toLowerCase()]; const pos=aw?aw.p:'n';
+  let pool=shuffle(WORDS.filter(w=>w.p===pos && w.en.toLowerCase()!==answerEn.toLowerCase()));
+  let res=[];const used=new Set([answerEn.toLowerCase()]);
+  for(const w of pool){if(!used.has(w.en.toLowerCase())){res.push(w.en);used.add(w.en.toLowerCase());}if(res.length>=n)break;}
+  return res.slice(0,n);
+}
+
+/* ============ STATE ============ */
+const SECTIONS=["학습지 4","학습지 5","학습지 8","교과서 62~66","교과서 84~88"];
+let selectedSections=new Set(SECTIONS);
+let vmode=null,timeLimit=10,pool=[];
+let mode=null;            // current running mode: 'flash','mc','write','exam','arrange'
+let queue=[],current=null,okCount=0,noCount=0,totalUnique=0;
+let wrongEver=new Map(),correctFirstSet=new Set(),firstAttempt=new Set();
+let timerId=null,timeLeft=0,locked=false;
+let flashList=[],flashPos=0,knownSet=new Set();
+let examItems=[];        // sequence for exam/arrange
+let builtTokens=[],bankTokens=[];
+
+/* ============ HOME ============ */
+$("totalWords").textContent=WORDS.length;
+$("goVocab").onclick=()=>{openVocabStart();};
+$("goExam").onclick=()=>{startExam();};
+$("goWrite").onclick=()=>{startArrange();};
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{stopAll();show("screen-home");});
+function stopAll(){clearTimer();if(window.speechSynthesis)speechSynthesis.cancel();}
+
+/* ============ VOCAB START ============ */
+function renderSectionChips(){
+  const c={};WORDS.forEach(w=>c[w.sec]=(c[w.sec]||0)+1);
+  $("sectionChips").innerHTML=SECTIONS.map(s=>`<button class="chip on" data-sec="${s}">${s}<span class="n">${c[s]||0}</span></button>`).join("");
+  $("sectionChips").querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{const s=ch.dataset.sec;if(selectedSections.has(s)){selectedSections.delete(s);ch.classList.remove("on");}else{selectedSections.add(s);ch.classList.add("on");}vUpdate();});
+}
+function openVocabStart(){show("screen-vstart");}
+$("selAll").onclick=()=>{selectedSections=new Set(SECTIONS);$("sectionChips").querySelectorAll(".chip").forEach(c=>c.classList.add("on"));vUpdate();};
+$("selNone").onclick=()=>{selectedSections=new Set();$("sectionChips").querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));vUpdate();};
+document.querySelectorAll('#screen-vstart .mode').forEach(m=>m.onclick=()=>{vmode=m.dataset.mode;document.querySelectorAll('#screen-vstart .mode').forEach(x=>x.classList.remove("sel"));m.classList.add("sel");$("timerSection").style.display=(vmode==="flash")?"none":"block";vUpdate();});
+$("timerChips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("timerChips").querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");timeLimit=+c.dataset.t;});
+function vUpdate(){const b=$("vStartBtn");if(!vmode){b.disabled=true;b.textContent="방식을 골라줘";return;}if(selectedSections.size===0){b.disabled=true;b.textContent="범위를 1개 이상";return;}b.disabled=false;b.textContent=vmode==="flash"?"🃏 암기 시작":vmode==="mc"?"📝 4지선다 시작":"✍️ 서술형 시작";}
+$("vStartBtn").onclick=()=>{pool=WORDS.filter(w=>selectedSections.has(w.sec));if(!pool.length)return;if(vmode==="flash")startFlash();else startVocabQuiz();};
+renderSectionChips();
+
+/* show/hide quiz sub-areas */
+function setQuizUI(opt){
+  $("wordBox").classList.toggle("hidden",!opt.word);
+  $("promptBox").classList.toggle("hidden",!opt.prompt);
+  $("mcChoices").classList.toggle("hidden",!opt.mc);
+  $("writeArea").classList.toggle("hidden",!opt.write);
+  $("arrangeArea").classList.toggle("hidden",!opt.arrange);
+}
+
+/* ============ VOCAB QUIZ (mc/write) ============ */
+function startVocabQuiz(){
+  mode=vmode; queue=shuffle([...pool]);totalUnique=pool.length;
+  resetCounters(); $("qTypeBadge").textContent=mode==="mc"?"단어 · 4지선다":"단어 · 서술형";
+  show("screen-quiz"); nextVocab();
+}
+function resetCounters(){okCount=0;noCount=0;wrongEver=new Map();correctFirstSet=new Set();firstAttempt=new Set();$("okCount").textContent=0;$("noCount").textContent=0;}
+function uniqRemain(){const s=new Set(queue.map(x=>x.en));if(current)s.add(current.en);return s.size;}
+function nextVocab(){
+  clearTimer(); if(!queue.length)return finishVocab();
+  locked=false;current=queue.shift();
+  $("qProgress").textContent="남은 "+uniqRemain();
+  setQuizUI({word:true, mc:mode==="mc", write:mode==="write"});
+  $("qWordEn").textContent=current.en;$("qWordPron").textContent="["+current.pr+"]";$("qWordSec").textContent=current.sec;
+  speak(current.en);
+  if(mode==="mc"){
+    const opts=shuffle([current.ko,...meaningDistractors(current,3)]);
+    const box=$("mcChoices");box.innerHTML="";
+    opts.forEach(o=>{const b=document.createElement("button");b.className="choice";b.textContent=o;b.onclick=()=>{if(locked)return;locked=true;clearTimer();document.querySelectorAll('#mcChoices .choice').forEach(c=>{c.classList.add("locked");if(c.textContent===current.ko)c.classList.add("correct");});const ok=o===current.ko;if(!ok)b.classList.add("wrong");record(ok,current);setTimeout(nextVocab,ok?650:1200);};box.appendChild(b);});
+  }else{
+    const inp=$("writeInput");inp.value="";inp.disabled=false;$("writeFeedback").innerHTML="";
+    $("writeBtns").innerHTML='<button class="btn btn-primary" id="wSub" style="margin-top:0">제출</button>';
+    $("wSub").onclick=submitVocabWrite;setTimeout(()=>inp.focus(),40);
+  }
+  startTimer(()=>vocabTimeUp());
+}
+function submitVocabWrite(){
+  if(locked)return;locked=true;clearTimer();const val=$("writeInput").value;$("writeInput").disabled=true;
+  const ok=isCorrectKo(val,current.ko);const fb=$("writeFeedback");
+  if(ok){fb.innerHTML='<span class="ok">✓ 정답!</span><span class="ans"><b>'+current.ko+'</b></span>';record(true,current);setTimeout(nextVocab,750);}
+  else{fb.innerHTML='<span class="no">✗ 오답</span><span class="ans">정답: <b>'+current.ko+'</b></span>';record(false,current);
+    $("writeBtns").innerHTML='<button class="btn btn-ghost" id="wOv">맞음 처리</button><button class="btn btn-primary" id="wNext" style="margin-top:0">다음 →</button>';
+    $("wNext").onclick=nextVocab;$("wOv").onclick=()=>{noCount=Math.max(0,noCount-1);okCount++;$("okCount").textContent=okCount;$("noCount").textContent=noCount;const i=queue.findIndex(w=>w.en===current.en);if(i>=0)queue.splice(i,1);wrongEver.delete(current.en);correctFirstSet.add(current.en);nextVocab();};}
+}
+function vocabTimeUp(){
+  if(locked)return;locked=true;
+  if(mode==="mc"){document.querySelectorAll('#mcChoices .choice').forEach(c=>{c.classList.add("locked");if(c.textContent===current.ko)c.classList.add("correct");});record(false,current);setTimeout(nextVocab,1200);}
+  else{$("writeInput").disabled=true;$("writeFeedback").innerHTML='<span class="no">⏱ 시간 초과</span><span class="ans">정답: <b>'+current.ko+'</b></span>';record(false,current);$("writeBtns").innerHTML='<button class="btn btn-primary" id="wNext" style="margin-top:0">다음 →</button>';$("wNext").onclick=nextVocab;}
+}
+function record(ok,item){
+  const first=!firstAttempt.has(item.en);firstAttempt.add(item.en);
+  if(ok){okCount++;$("okCount").textContent=okCount;if(first)correctFirstSet.add(item.en);}
+  else{noCount++;$("noCount").textContent=noCount;wrongEver.set(item.en,item);correctFirstSet.delete(item.en);queue.push(item);}
+}
+function finishVocab(){
+  clearTimer();const cf=correctFirstSet.size;const pct=totalUnique?Math.round(cf/totalUnique*100):0;
+  showResult(pct,`총 ${totalUnique}개 중 한 번에 맞힘 ${cf}개 · 틀린 적 있는 단어 ${wrongEver.size}개`,
+    [...wrongEver.values()].map(w=>({en:w.en,ko:w.ko,sp:w.en})), wrongEver.size>0, ()=>{ if(wrongEver.size){pool=[...wrongEver.values()];startVocabQuiz();} }, ()=>{pool=WORDS.filter(w=>selectedSections.has(w.sec));startVocabQuiz();});
+}
+
+/* ============ FLASHCARD ============ */
+function startFlash(){mode="flash";flashList=shuffle([...pool]);flashPos=0;knownSet=new Set();$("flashTotal").textContent=flashList.length;$("flashKnown").textContent=0;show("screen-flash");renderFlash();}
+function renderFlash(){const w=flashList[flashPos];$("flashInner").classList.remove("flip");$("flashIdx").textContent=flashPos+1;$("fWordEn").textContent=w.en;$("fWordPron").textContent="["+w.pr+"]";$("fWordKo").textContent=w.ko;$("flashStar").classList.toggle("on",knownSet.has(w.en));$("flashProgress").style.width=((flashPos+1)/flashList.length*100)+"%";speak(w.en);}
+$("flashInner").onclick=e=>{if(e.target.id==="fSound")return;$("flashInner").classList.toggle("flip");};
+$("fSound").onclick=e=>{e.stopPropagation();speak(flashList[flashPos].en);};
+$("prevCard").onclick=()=>{if(flashPos>0){flashPos--;renderFlash();}};
+$("nextCard").onclick=()=>{if(flashPos<flashList.length-1){flashPos++;renderFlash();}else alert("암기 한 바퀴 끝! 외운 단어 "+knownSet.size+" / "+flashList.length);};
+$("markKnown").onclick=()=>{knownSet.add(flashList[flashPos].en);$("flashKnown").textContent=knownSet.size;adv();};
+$("markUnknown").onclick=()=>{knownSet.delete(flashList[flashPos].en);$("flashKnown").textContent=knownSet.size;adv();};
+function adv(){if(flashPos<flashList.length-1){flashPos++;renderFlash();}else alert("암기 한 바퀴 끝! 외운 단어 "+knownSet.size+" / "+flashList.length);}
+
+/* ============ MOCK EXAM ============ */
+function startExam(){
+  mode="exam";
+  const c=shuffle([...CHOICE]).slice(0,10).map(x=>({type:1,...x}));
+  const t=shuffle([...TRANSFORM]).slice(0,5).map(x=>({type:2,...x}));
+  const m=shuffle([...WORDS]).slice(0,5).map(x=>({type:3,w:x}));
+  const a=shuffle([...ARRANGE]).slice(0,5).map(x=>({type:4,...x}));
+  examItems=[...c,...t,...m,...a];
+  totalUnique=examItems.length;resetCounters();queue=examItems.map((it,i)=>({it,n:i+1}));
+  $("qTypeBadge").textContent="모의고사";show("screen-quiz");nextExam();
+}
+function startArrange(){
+  mode="arrange";
+  examItems=shuffle([...ARRANGE]).map(x=>({type:4,...x}));
+  totalUnique=examItems.length;resetCounters();queue=examItems.map((it,i)=>({it,n:i+1}));
+  $("qTypeBadge").textContent="영작 집중";show("screen-quiz");nextExam();
+}
+function nextExam(){
+  clearTimer();if(!queue.length)return finishExam();
+  locked=false;const cur=queue.shift();current=cur;const it=cur.it;
+  $("qProgress").textContent="남은 "+(new Set(queue.map(q=>q.it)).size+1);
+  const tnames={1:"① 어휘 선택",2:"② 어휘 변형",3:"③ 뜻 매칭",4:"④ 문장 배열"};
+  $("qTypeBadge").textContent=(mode==="arrange"?"영작 집중 · ":"모의고사 · ")+tnames[it.type];
+  if(it.type===1) renderType1(it);
+  else if(it.type===2) renderType2(it);
+  else if(it.type===3) renderType3(it);
+  else renderType4(it);
+  startTimer(()=>examTimeUp(it));
+}
+function renderType1(it){
+  setQuizUI({prompt:true,mc:true});
+  $("qPrompt").innerHTML="<i>"+it.s.replace("(B)","<span class='blk'>(　　　)</span>")+"</i>";
+  $("qPromptKo").textContent=it.ko;$("qHint").innerHTML="빈칸에 알맞은 단어를 고르세요";
+  const opts=shuffle([it.a,...wordDistractors(it.a,3)]);
+  const box=$("mcChoices");box.innerHTML="";
+  opts.forEach(o=>{const b=document.createElement("button");b.className="choice";b.style.fontFamily="'Newsreader',serif";b.textContent=o;b.onclick=()=>{if(locked)return;locked=true;clearTimer();document.querySelectorAll('#mcChoices .choice').forEach(c=>{c.classList.add("locked");if(c.textContent===it.a)c.classList.add("correct");});const ok=o===it.a;if(!ok)b.classList.add("wrong");recordExam(ok,it,it.a);setTimeout(nextExam,ok?650:1300);};box.appendChild(b);});
+}
+function renderType2(it){
+  setQuizUI({prompt:true,write:true});
+  $("qPrompt").innerHTML="<i>"+it.s.replace("(B)","<span class='blk'>(　　　)</span>")+"</i>";
+  $("qPromptKo").textContent=it.ko;$("qHint").innerHTML="주어진 단어를 어법에 맞게 변형: <b>"+it.base+"</b>";
+  const inp=$("writeInput");inp.value="";inp.disabled=false;$("writeFeedback").innerHTML="";
+  $("writeBtns").innerHTML='<button class="btn btn-primary" id="wSub" style="margin-top:0">제출</button>';
+  $("wSub").onclick=()=>submitType2(it);setTimeout(()=>inp.focus(),40);
+  $("writeInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!locked)submitType2(it);}};
+}
+function submitType2(it){
+  if(locked)return;locked=true;clearTimer();const val=$("writeInput").value;$("writeInput").disabled=true;
+  const ok=norm(val)===norm(it.form);const fb=$("writeFeedback");
+  if(ok){fb.innerHTML='<span class="ok">✓ 정답!</span><span class="ans"><b>'+it.form+'</b></span>';recordExam(true,it,it.form);setTimeout(nextExam,750);}
+  else{fb.innerHTML='<span class="no">✗ 오답</span><span class="ans">정답: <b>'+it.form+'</b> (←'+it.base+')</span>';recordExam(false,it,it.form);
+    $("writeBtns").innerHTML='<button class="btn btn-ghost" id="wOv">맞음 처리</button><button class="btn btn-primary" id="wNext" style="margin-top:0">다음 →</button>';
+    $("wNext").onclick=nextExam;$("wOv").onclick=()=>{fixOverride(it);nextExam();};}
+}
+function renderType3(it){
+  setQuizUI({word:true,mc:true});
+  const w=it.w;$("qWordEn").textContent=w.en;$("qWordPron").textContent="["+w.pr+"]";$("qWordSec").textContent=w.sec;speak(w.en);
+  const opts=shuffle([w.ko,...meaningDistractors(w,3)]);
+  const box=$("mcChoices");box.innerHTML="";
+  opts.forEach(o=>{const b=document.createElement("button");b.className="choice";b.textContent=o;b.onclick=()=>{if(locked)return;locked=true;clearTimer();document.querySelectorAll('#mcChoices .choice').forEach(c=>{c.classList.add("locked");if(c.textContent===w.ko)c.classList.add("correct");});const ok=o===w.ko;if(!ok)b.classList.add("wrong");recordExam(ok,it,w.ko);setTimeout(nextExam,ok?650:1200);};box.appendChild(b);});
+}
+const FILLER=["very","really","always","often","never","just","also","more","much","that","which","because"];
+function renderType4(it){
+  setQuizUI({prompt:true,arrange:true});
+  $("qPrompt").innerHTML="<i>"+esc(it.pre)+" [ <span class='blk'>?</span> ]"+esc(it.post)+"</i>";
+  $("qPromptKo").textContent=it.ko;$("qHint").innerHTML="단어를 순서대로 눌러 [ ] 부분을 완성하세요";
+  const toks=it.ans.split(" ");
+  const distract=shuffle(FILLER.filter(f=>!toks.includes(f))).slice(0,2);
+  bankTokens=shuffle([...toks,...distract]);builtTokens=[];
+  renderArrange(it);
+  $("arrFeedback").innerHTML="";
+  $("arrBtns").innerHTML='<button class="btn btn-ghost" id="aUndo">← 되돌리기</button><button class="btn btn-primary" id="aSub" style="margin-top:0">확인</button>';
+  $("aUndo").onclick=()=>{if(locked||!builtTokens.length)return;builtTokens.pop();renderArrange(it);};
+  $("aSub").onclick=()=>submitType4(it);
+}
+function renderArrange(it){
+  const bz=$("buildZone");bz.innerHTML="";
+  builtTokens.forEach(t=>{const s=document.createElement("span");s.className="tok built-tok";s.textContent=t;bz.appendChild(s);});
+  const bk=$("tokBank");bk.innerHTML="";
+  bankTokens.forEach((t,i)=>{const s=document.createElement("span");s.className="tok";s.textContent=t;
+    // mark used if this index already consumed
+    s.onclick=()=>{if(locked||s.classList.contains("used"))return;builtTokens.push(t);s.classList.add("used");renderArrange(it);};
+    bk.appendChild(s);});
+  // re-apply used state by count
+  const need={};builtTokens.forEach(t=>need[t]=(need[t]||0)+1);
+  const seen={};
+  [...bk.children].forEach(ch=>{const t=ch.textContent;seen[t]=(seen[t]||0)+1;if(seen[t]<=(need[t]||0))ch.classList.add("used");});
+}
+function submitType4(it){
+  if(locked)return;locked=true;clearTimer();
+  const ok=norm(builtTokens.join(" "))===norm(it.ans);const fb=$("arrFeedback");
+  const full=(it.pre+" "+it.ans+it.post).trim();
+  if(ok){fb.innerHTML='<span class="ok">✓ 정답!</span>';recordExam(true,it,it.ans);setTimeout(nextExam,800);}
+  else{fb.innerHTML='<span class="no">✗ 오답</span><span class="ans">정답: <b>'+esc(it.ans)+'</b></span>';recordExam(false,it,it.ans);
+    $("arrBtns").innerHTML='<button class="btn btn-ghost" id="aOv">맞음 처리</button><button class="btn btn-primary" id="aNext" style="margin-top:0">다음 →</button>';
+    $("aNext").onclick=nextExam;$("aOv").onclick=()=>{fixOverride(it);nextExam();};}
+}
+function examTimeUp(it){
+  if(locked)return;locked=true;
+  if(it.type===1||it.type===3){const ans=it.type===1?it.a:it.w.ko;document.querySelectorAll('#mcChoices .choice').forEach(c=>{c.classList.add("locked");if(c.textContent===ans)c.classList.add("correct");});recordExam(false,it,ans);setTimeout(nextExam,1200);}
+  else if(it.type===2){$("writeInput").disabled=true;$("writeFeedback").innerHTML='<span class="no">⏱ 시간 초과</span><span class="ans">정답: <b>'+it.form+'</b></span>';recordExam(false,it,it.form);$("writeBtns").innerHTML='<button class="btn btn-primary" id="wNext" style="margin-top:0">다음 →</button>';$("wNext").onclick=nextExam;}
+  else{$("arrFeedback").innerHTML='<span class="no">⏱ 시간 초과</span><span class="ans">정답: <b>'+esc(it.ans)+'</b></span>';recordExam(false,it,it.ans);$("arrBtns").innerHTML='<button class="btn btn-primary" id="aNext" style="margin-top:0">다음 →</button>';$("aNext").onclick=nextExam;}
+}
+function examKey(it){return it.type===1?("c"+it.s):it.type===2?("t"+it.s):it.type===3?("m"+it.w.en):("a"+it.pre+it.ans);}
+function recordExam(ok,it,ans){
+  const k=examKey(it);const first=!firstAttempt.has(k);firstAttempt.add(k);
+  if(ok){okCount++;$("okCount").textContent=okCount;if(first)correctFirstSet.add(k);}
+  else{noCount++;$("noCount").textContent=noCount;
+    const label=it.type===1?it.a:it.type===2?(it.form):it.type===3?it.w.en:(it.pre+" ___");
+    const detail=it.type===1?it.ko:it.type===2?(it.base+" → "+it.form):it.type===3?it.w.ko:((it.pre+" "+it.ans+it.post).trim());
+    wrongEver.set(k,{en:label,ko:detail,sp:(it.type===3?it.w.en:(it.type===4?it.ans:it.a||it.form))});
+    correctFirstSet.delete(k);queue.push({it,n:current.n});}
+}
+function fixOverride(it){const k=examKey(it);noCount=Math.max(0,noCount-1);okCount++;$("okCount").textContent=okCount;$("noCount").textContent=noCount;const i=queue.findIndex(q=>examKey(q.it)===k);if(i>=0)queue.splice(i,1);wrongEver.delete(k);correctFirstSet.add(k);}
+function finishExam(){
+  clearTimer();const cf=correctFirstSet.size;const pct=totalUnique?Math.round(cf/totalUnique*100):0;
+  const sub=mode==="arrange"?`총 ${totalUnique}문장 중 한 번에 맞힘 ${cf}개 · 틀린 적 있는 문장 ${wrongEver.size}개`
+    :`25문항 중 한 번에 맞힘 ${cf}개 · 틀린 적 있는 문항 ${wrongEver.size}개 (점수와 별개로 복습용)`;
+  showResult(pct,sub,[...wrongEver.values()],wrongEver.size>0,
+    ()=>{const items=[...wrongEver.values()];/*retry wrong handled via re-run subset not trivial*/ if(mode==="arrange")startArrange();else startExam();},
+    ()=>{mode==="arrange"?startArrange():startExam();});
+}
+
+/* ============ RESULT (shared) ============ */
+function showResult(pct,sub,wrongArr,showRetry,retryFn,againFn){
+  $("resPct").textContent=pct+"%";$("resPct").className="pct "+(pct>=80?"green":"red");
+  $("resSub").textContent=sub;
+  const list=$("resList");
+  if(!wrongArr.length){list.innerHTML='<div style="text-align:center;padding:26px 0;color:var(--green);font-weight:bold">🎉 전부 한 번에 맞혔어! 완벽해.</div>';}
+  else{list.innerHTML=wrongArr.map(w=>`<div class="resitem"><div class="en">${esc(w.en)}</div><div style="display:flex;gap:8px;align-items:flex-start"><span class="ko">${esc(w.ko)}</span><button class="mini" data-sp="${esc(w.sp||'')}">🔊</button></div></div>`).join("");
+    list.querySelectorAll(".mini").forEach(b=>b.onclick=()=>{if(b.dataset.sp)speak(b.dataset.sp);});}
+  $("retryWrong").style.display=showRetry?"block":"none";
+  $("retryWrong").onclick=retryFn;$("againBtn").onclick=againFn;
+  $("againBtn").textContent=(mode==="arrange")?"새 문장으로 다시":(mode==="exam")?"새 모의고사":"다시 하기";
+  show("screen-result");
+}
+function esc(t){return (t||"").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ============ TIMER ============ */
+function startTimer(onUp){
+  const track=$("timebarTrack"),bar=$("timebar");
+  if(timeLimit===0){track.style.visibility="hidden";$("timeText").textContent="";return;}
+  track.style.visibility="visible";timeLeft=timeLimit;bar.classList.remove("warn");bar.style.width="100%";$("timeText").textContent=timeLeft+"s";
+  timerId=setInterval(()=>{timeLeft-=0.1;bar.style.width=Math.max(0,timeLeft/timeLimit*100)+"%";if(timeLeft<=timeLimit*0.33)bar.classList.add("warn");$("timeText").textContent=Math.ceil(Math.max(0,timeLeft))+"s";if(timeLeft<=0){clearTimer();onUp();}},100);
+}
+function clearTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+$("qSound").onclick=()=>{if(current&&current.en)speak(current.en);else if(current&&current.it&&current.it.w)speak(current.it.w.en);};
+$("quitBtn").onclick=()=>{if(mode==="mc"||mode==="write")finishVocab();else finishExam();};
+
+show("screen-home");
+</script>
+</body>
+</html>

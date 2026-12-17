@@ -1,0 +1,1004 @@
+{
+  "day1": [
+    {
+      "en": "admire",
+      "kr": "존경하다, 감탄하다"
+    },
+    {
+      "en": "annual",
+      "kr": "매년의, 연례의"
+    },
+    {
+      "en": "apply",
+      "kr": "신청하다, 적용하다"
+    },
+    {
+      "en": "athlete",
+      "kr": "운동선수"
+    },
+    {
+      "en": "audience",
+      "kr": "청중, 관객"
+    },
+    {
+      "en": "award",
+      "kr": "상, 수여하다"
+    },
+    {
+      "en": "brave",
+      "kr": "용감한"
+    },
+    {
+      "en": "breathe",
+      "kr": "호흡하다, 숨 쉬다"
+    },
+    {
+      "en": "chest",
+      "kr": "가슴"
+    },
+    {
+      "en": "clerk",
+      "kr": "점원, 직원"
+    },
+    {
+      "en": "compete",
+      "kr": "경쟁하다"
+    },
+    {
+      "en": "consciousness",
+      "kr": "의식"
+    },
+    {
+      "en": "convenience",
+      "kr": "편리함"
+    },
+    {
+      "en": "courage",
+      "kr": "용기"
+    },
+    {
+      "en": "decision",
+      "kr": "결정"
+    },
+    {
+      "en": "definition",
+      "kr": "정의"
+    },
+    {
+      "en": "deliver",
+      "kr": "배달하다, 전하다"
+    },
+    {
+      "en": "entire",
+      "kr": "전체의"
+    },
+    {
+      "en": "fear",
+      "kr": "공포, 두려움"
+    },
+    {
+      "en": "flashback",
+      "kr": "회상"
+    },
+    {
+      "en": "fortunately",
+      "kr": "다행히도"
+    },
+    {
+      "en": "graduate",
+      "kr": "졸업하다"
+    },
+    {
+      "en": "immediately",
+      "kr": "즉시"
+    },
+    {
+      "en": "injury",
+      "kr": "부상"
+    },
+    {
+      "en": "inspire",
+      "kr": "영감을 주다"
+    },
+    {
+      "en": "operator",
+      "kr": "조작자, 상담원"
+    },
+    {
+      "en": "pain",
+      "kr": "통증, 고통"
+    },
+    {
+      "en": "paramedic",
+      "kr": "구급대원"
+    },
+    {
+      "en": "perform",
+      "kr": "공연하다, 수행하다"
+    },
+    {
+      "en": "prevent",
+      "kr": "예방하다, 막다"
+    },
+    {
+      "en": "public",
+      "kr": "공공의"
+    },
+    {
+      "en": "pulse",
+      "kr": "맥박"
+    },
+    {
+      "en": "regain",
+      "kr": "되찾다"
+    },
+    {
+      "en": "related",
+      "kr": "관련된"
+    },
+    {
+      "en": "scared",
+      "kr": "겁먹은"
+    },
+    {
+      "en": "sideline",
+      "kr": "사이드라인, 부업"
+    },
+    {
+      "en": "sudden",
+      "kr": "갑작스러운"
+    },
+    {
+      "en": "treatment",
+      "kr": "치료, 대우"
+    },
+    {
+      "en": "valuable",
+      "kr": "가치 있는"
+    },
+    {
+      "en": "come across",
+      "kr": "우연히 만나다"
+    },
+    {
+      "en": "deal with",
+      "kr": "다루다, 처리하다"
+    },
+    {
+      "en": "instead of",
+      "kr": "~대신에"
+    },
+    {
+      "en": "make a fool of",
+      "kr": "~를 바보로 만들다"
+    },
+    {
+      "en": "make up one's mind",
+      "kr": "결심하다"
+    },
+    {
+      "en": "put one's mind to",
+      "kr": "~에 마음을 쓰다, 전념하다"
+    },
+    {
+      "en": "shut out",
+      "kr": "가로막다, 내쫓다"
+    },
+    {
+      "en": "sign up for",
+      "kr": "신청하다"
+    },
+    {
+      "en": "take over",
+      "kr": "인계받다, 장악하다"
+    },
+    {
+      "en": "take the lead",
+      "kr": "선두에 서다"
+    },
+    {
+      "en": "track and field",
+      "kr": "육상 경기"
+    }
+  ],
+  "day2": [
+    {
+      "en": "adventure",
+      "kr": "모험"
+    },
+    {
+      "en": "associated",
+      "kr": "관련된"
+    },
+    {
+      "en": "attention",
+      "kr": "주의, 관심"
+    },
+    {
+      "en": "author",
+      "kr": "저자"
+    },
+    {
+      "en": "chance",
+      "kr": "기회, 가능성"
+    },
+    {
+      "en": "character",
+      "kr": "등장인물, 성격, 글자"
+    },
+    {
+      "en": "excitement",
+      "kr": "흥분, 즐거움"
+    },
+    {
+      "en": "fantastic",
+      "kr": "환상적인"
+    },
+    {
+      "en": "government",
+      "kr": "정부"
+    },
+    {
+      "en": "despite",
+      "kr": "~에도 불구하고"
+    },
+    {
+      "en": "dig",
+      "kr": "파다"
+    },
+    {
+      "en": "exception",
+      "kr": "예외"
+    },
+    {
+      "en": "hint",
+      "kr": "암시, 힌트"
+    },
+    {
+      "en": "imaginary",
+      "kr": "상상의, 가상의"
+    },
+    {
+      "en": "impression",
+      "kr": "인상"
+    },
+    {
+      "en": "improve",
+      "kr": "향상시키다"
+    },
+    {
+      "en": "irony",
+      "kr": "아이러니, 반어법"
+    },
+    {
+      "en": "limit",
+      "kr": "제한, 한계"
+    },
+    {
+      "en": "locate",
+      "kr": "위치를 찾아내다, 위치시키다"
+    },
+    {
+      "en": "magical",
+      "kr": "마법 같은"
+    },
+    {
+      "en": "mysterious",
+      "kr": "신비로운"
+    },
+    {
+      "en": "normal",
+      "kr": "보통의, 정상적인"
+    },
+    {
+      "en": "powerful",
+      "kr": "강력한"
+    },
+    {
+      "en": "prison",
+      "kr": "감옥"
+    },
+    {
+      "en": "refuse",
+      "kr": "거절하다"
+    },
+    {
+      "en": "remain",
+      "kr": "남다, 여전히 ~이다"
+    },
+    {
+      "en": "rest",
+      "kr": "나머지, 휴식"
+    },
+    {
+      "en": "rule",
+      "kr": "규칙, 지배하다"
+    },
+    {
+      "en": "state",
+      "kr": "상태, 국가, 말하다"
+    },
+    {
+      "en": "strike",
+      "kr": "치다, 인상을 주다, 파업"
+    },
+    {
+      "en": "successfully",
+      "kr": "성공적으로"
+    },
+    {
+      "en": "surround",
+      "kr": "둘러싸다"
+    },
+    {
+      "en": "suspect",
+      "kr": "의심하다, 용의자"
+    },
+    {
+      "en": "truth",
+      "kr": "진실"
+    },
+    {
+      "en": "typically",
+      "kr": "전형적으로, 보통"
+    },
+    {
+      "en": "unexpected",
+      "kr": "예기치 못한"
+    },
+    {
+      "en": "unfamiliar",
+      "kr": "낯선"
+    },
+    {
+      "en": "unusual",
+      "kr": "특이한"
+    },
+    {
+      "en": "well-known",
+      "kr": "유명한"
+    },
+    {
+      "en": "be about to",
+      "kr": "막 ~하려고 하다"
+    },
+    {
+      "en": "come to mind",
+      "kr": "생각나다"
+    },
+    {
+      "en": "come up with",
+      "kr": "생각해내다"
+    },
+    {
+      "en": "give in",
+      "kr": "굴복하다, 제출하다"
+    },
+    {
+      "en": "in power",
+      "kr": "권력을 잡은"
+    },
+    {
+      "en": "in the end",
+      "kr": "결국"
+    },
+    {
+      "en": "out of the ordinary",
+      "kr": "특이한, 평범하지 않은"
+    },
+    {
+      "en": "take place",
+      "kr": "발생하다, 개최되다"
+    },
+    {
+      "en": "what's more",
+      "kr": "게다가"
+    }
+  ],
+  "day3": [
+    {
+      "en": "advertise",
+      "kr": "광고하다"
+    },
+    {
+      "en": "bin",
+      "kr": "통, 쓰레기통"
+    },
+    {
+      "en": "comfort",
+      "kr": "편안함, 위로"
+    },
+    {
+      "en": "costly",
+      "kr": "값비싼"
+    },
+    {
+      "en": "damage",
+      "kr": "손상, 피해"
+    },
+    {
+      "en": "delay",
+      "kr": "지연, 미루다"
+    },
+    {
+      "en": "effort",
+      "kr": "노력"
+    },
+    {
+      "en": "ensure",
+      "kr": "확실히 하다, 보장하다"
+    },
+    {
+      "en": "flyer",
+      "kr": "전단지"
+    },
+    {
+      "en": "glance",
+      "kr": "흘끗 봄"
+    },
+    {
+      "en": "government",
+      "kr": "정부"
+    },
+    {
+      "en": "greasy",
+      "kr": "기름진"
+    },
+    {
+      "en": "guideline",
+      "kr": "지침"
+    },
+    {
+      "en": "harm",
+      "kr": "피해, 손해"
+    },
+    {
+      "en": "hop",
+      "kr": "깡충 뛰다"
+    },
+    {
+      "en": "impact",
+      "kr": "영향, 충격"
+    },
+    {
+      "en": "impossible",
+      "kr": "불가능한"
+    },
+    {
+      "en": "intention",
+      "kr": "의도"
+    },
+    {
+      "en": "label",
+      "kr": "라벨, 표지"
+    },
+    {
+      "en": "landfill",
+      "kr": "매립지"
+    },
+    {
+      "en": "liquid",
+      "kr": "액체"
+    },
+    {
+      "en": "local",
+      "kr": "지역의"
+    },
+    {
+      "en": "material",
+      "kr": "재료, 물질"
+    },
+    {
+      "en": "movement",
+      "kr": "움직임, 운동"
+    },
+    {
+      "en": "planet",
+      "kr": "행성, 지구"
+    },
+    {
+      "en": "positive",
+      "kr": "긍정적인"
+    },
+    {
+      "en": "process",
+      "kr": "과정, 처리하다"
+    },
+    {
+      "en": "properly",
+      "kr": "제대로, 적절히"
+    },
+    {
+      "en": "recycle",
+      "kr": "재활용하다"
+    },
+    {
+      "en": "remaining",
+      "kr": "남은"
+    },
+    {
+      "en": "remove",
+      "kr": "제거하다"
+    },
+    {
+      "en": "repair",
+      "kr": "수리하다"
+    },
+    {
+      "en": "shiny",
+      "kr": "빛나는"
+    },
+    {
+      "en": "situation",
+      "kr": "상황"
+    },
+    {
+      "en": "soak",
+      "kr": "적시다"
+    },
+    {
+      "en": "symbol",
+      "kr": "상징"
+    },
+    {
+      "en": "temporarily",
+      "kr": "일시적으로"
+    },
+    {
+      "en": "throw",
+      "kr": "던지다"
+    },
+    {
+      "en": "toss",
+      "kr": "가볍게 던지다"
+    },
+    {
+      "en": "unsure",
+      "kr": "확신하지 못하는"
+    },
+    {
+      "en": "various",
+      "kr": "다양한"
+    },
+    {
+      "en": "be about to",
+      "kr": "막 ~하려고 하다"
+    },
+    {
+      "en": "end up",
+      "kr": "결국 ~하게 되다"
+    },
+    {
+      "en": "pick out",
+      "kr": "고르다"
+    },
+    {
+      "en": "lead to",
+      "kr": "~로 이어지다"
+    },
+    {
+      "en": "put an end to",
+      "kr": "~을 끝내다"
+    },
+    {
+      "en": "shake out",
+      "kr": "털어내다"
+    },
+    {
+      "en": "shut down",
+      "kr": "멈추다, 닫다"
+    },
+    {
+      "en": "sort out",
+      "kr": "분류하다, 해결하다"
+    },
+    {
+      "en": "when in doubt",
+      "kr": "의심스러울 때"
+    }
+  ],
+  "day4": [
+    {
+      "en": "affordable",
+      "kr": "가격이 적당한"
+    },
+    {
+      "en": "anchor",
+      "kr": "닻, 고정시키다, 앵커"
+    },
+    {
+      "en": "announce",
+      "kr": "발표하다"
+    },
+    {
+      "en": "appeal",
+      "kr": "호소하다, 매력"
+    },
+    {
+      "en": "assume",
+      "kr": "가정하다"
+    },
+    {
+      "en": "budget",
+      "kr": "예산"
+    },
+    {
+      "en": "common",
+      "kr": "공통의, 일반적인"
+    },
+    {
+      "en": "concern",
+      "kr": "걱정, 관심사"
+    },
+    {
+      "en": "consequently",
+      "kr": "결과적으로"
+    },
+    {
+      "en": "customer",
+      "kr": "고객"
+    },
+    {
+      "en": "discount",
+      "kr": "할인"
+    },
+    {
+      "en": "draw",
+      "kr": "그리다, 끌어당기다"
+    },
+    {
+      "en": "emotion",
+      "kr": "감정"
+    },
+    {
+      "en": "encourage",
+      "kr": "격려하다, 장려하다"
+    },
+    {
+      "en": "endowment",
+      "kr": "기부, 재능"
+    },
+    {
+      "en": "equal",
+      "kr": "같은, 평등한"
+    },
+    {
+      "en": "establish",
+      "kr": "설립하다"
+    },
+    {
+      "en": "exchange",
+      "kr": "교환하다"
+    },
+    {
+      "en": "experiment",
+      "kr": "실험"
+    },
+    {
+      "en": "feature",
+      "kr": "특징, 특집"
+    },
+    {
+      "en": "illustrate",
+      "kr": "설명하다, 삽화를 넣다"
+    },
+    {
+      "en": "influence",
+      "kr": "영향"
+    },
+    {
+      "en": "irrational",
+      "kr": "비이성적인"
+    },
+    {
+      "en": "justify",
+      "kr": "정당화하다"
+    },
+    {
+      "en": "naturally",
+      "kr": "자연스럽게, 당연히"
+    },
+    {
+      "en": "offer",
+      "kr": "제공하다"
+    },
+    {
+      "en": "own",
+      "kr": "소유하다"
+    },
+    {
+      "en": "ownership",
+      "kr": "소유권"
+    },
+    {
+      "en": "policy",
+      "kr": "정책"
+    },
+    {
+      "en": "preference",
+      "kr": "선호"
+    },
+    {
+      "en": "psychological",
+      "kr": "심리적인"
+    },
+    {
+      "en": "purchase",
+      "kr": "구매하다"
+    },
+    {
+      "en": "rational",
+      "kr": "이성적인"
+    },
+    {
+      "en": "reasonable",
+      "kr": "합리적인"
+    },
+    {
+      "en": "reflect",
+      "kr": "반영하다, 반사하다"
+    },
+    {
+      "en": "refund",
+      "kr": "환불"
+    },
+    {
+      "en": "roughly",
+      "kr": "대략"
+    },
+    {
+      "en": "similar",
+      "kr": "비슷한"
+    },
+    {
+      "en": "strategy",
+      "kr": "전략"
+    },
+    {
+      "en": "temporary",
+      "kr": "일시적인"
+    },
+    {
+      "en": "thrilled",
+      "kr": "아주 흥분한, 기쁜"
+    },
+    {
+      "en": "trade",
+      "kr": "거래, 무역"
+    },
+    {
+      "en": "trial",
+      "kr": "시험, 시도, 재판"
+    },
+    {
+      "en": "value",
+      "kr": "가치"
+    },
+    {
+      "en": "be willing to",
+      "kr": "기꺼이 ~하다"
+    },
+    {
+      "en": "be worth v-ing",
+      "kr": "~할 가치가 있다"
+    },
+    {
+      "en": "go wild",
+      "kr": "열광하다"
+    },
+    {
+      "en": "in comparison",
+      "kr": "비교해 볼 때"
+    },
+    {
+      "en": "rely on",
+      "kr": "의지하다"
+    },
+    {
+      "en": "to one's advantage",
+      "kr": "~에게 유리하게"
+    }
+  ],
+  "day5": [
+    {
+      "en": "ancient",
+      "kr": "고대의"
+    },
+    {
+      "en": "boundary",
+      "kr": "경계"
+    },
+    {
+      "en": "creature",
+      "kr": "생명체"
+    },
+    {
+      "en": "century",
+      "kr": "세기 (100년)"
+    },
+    {
+      "en": "challenge",
+      "kr": "도전"
+    },
+    {
+      "en": "connect",
+      "kr": "연결하다"
+    },
+    {
+      "en": "countless",
+      "kr": "무수한"
+    },
+    {
+      "en": "crown",
+      "kr": "왕관"
+    },
+    {
+      "en": "develop",
+      "kr": "발달시키다, 개발하다"
+    },
+    {
+      "en": "devote",
+      "kr": "헌신하다, 바치다"
+    },
+    {
+      "en": "discovery",
+      "kr": "발견"
+    },
+    {
+      "en": "efficient",
+      "kr": "효율적인"
+    },
+    {
+      "en": "familiarize",
+      "kr": "익숙하게 하다"
+    },
+    {
+      "en": "fine",
+      "kr": "좋은, 고운, 벌금"
+    },
+    {
+      "en": "form",
+      "kr": "형태, 형성하다"
+    },
+    {
+      "en": "insight",
+      "kr": "통찰력"
+    },
+    {
+      "en": "inspiration",
+      "kr": "영감"
+    },
+    {
+      "en": "instinct",
+      "kr": "본능"
+    },
+    {
+      "en": "mathematician",
+      "kr": "수학자"
+    },
+    {
+      "en": "maximize",
+      "kr": "극대화하다"
+    },
+    {
+      "en": "measure",
+      "kr": "측정하다, 조치"
+    },
+    {
+      "en": "miraculous",
+      "kr": "기적적인"
+    },
+    {
+      "en": "overdue",
+      "kr": "기한이 지난"
+    },
+    {
+      "en": "overflow",
+      "kr": "넘치다"
+    },
+    {
+      "en": "overnight",
+      "kr": "밤새, 갑자기"
+    },
+    {
+      "en": "overworked",
+      "kr": "과로한"
+    },
+    {
+      "en": "passion",
+      "kr": "열정"
+    },
+    {
+      "en": "pattern",
+      "kr": "패턴, 양식"
+    },
+    {
+      "en": "perspective",
+      "kr": "관점, 원근법"
+    },
+    {
+      "en": "ponder",
+      "kr": "숙고하다"
+    },
+    {
+      "en": "pure",
+      "kr": "순수한"
+    },
+    {
+      "en": "purity",
+      "kr": "순수함"
+    },
+    {
+      "en": "refreshing",
+      "kr": "신선한, 상쾌한"
+    },
+    {
+      "en": "relaxed",
+      "kr": "느긋한, 편안한"
+    },
+    {
+      "en": "routine",
+      "kr": "일상"
+    },
+    {
+      "en": "scream",
+      "kr": "비명 지르다"
+    },
+    {
+      "en": "seek",
+      "kr": "찾다, 구하다"
+    },
+    {
+      "en": "solution",
+      "kr": "해결책"
+    },
+    {
+      "en": "spark",
+      "kr": "불꽃, 촉발하다"
+    },
+    {
+      "en": "square",
+      "kr": "정사각형, 광장"
+    },
+    {
+      "en": "stare",
+      "kr": "빤히 보다"
+    },
+    {
+      "en": "steaming",
+      "kr": "김이 나는"
+    },
+    {
+      "en": "stretch",
+      "kr": "늘이다, 뻗다"
+    },
+    {
+      "en": "stuck",
+      "kr": "갇힌, 움직일 수 없는"
+    },
+    {
+      "en": "thoroughly",
+      "kr": "철저히"
+    },
+    {
+      "en": "translate",
+      "kr": "번역하다"
+    },
+    {
+      "en": "wander",
+      "kr": "돌아다니다, 헤매다"
+    },
+    {
+      "en": "call it a day",
+      "kr": "하루 일을 마치다"
+    },
+    {
+      "en": "far from something",
+      "kr": "~와는 거리가 먼"
+    },
+    {
+      "en": "pop into one's head",
+      "kr": "머릿속에 떠오르다"
+    }
+  ]
+}
